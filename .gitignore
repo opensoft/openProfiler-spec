@@ -1,0 +1,15 @@
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Keep local profiles out of specifications and examples
+auth.json
+.credentials.json
+*.credentials.json
+profiles.local.json
+
+.env
+.env.*
+*.pem
+*.key

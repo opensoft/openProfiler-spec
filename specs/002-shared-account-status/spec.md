@@ -86,8 +86,8 @@ This feature governs account use initiated through participating openProfiler, H
 ## Related Documents
 
 - [openProfiler account and profile model](../../docs/ideation/brainstorm/openprofiler-identity-persona-account-profile.md)
-- [openProfiler desktop behavior](../../README.md#windows-gpt-app)
-- [openProfiler credential boundary](../../SECURITY.md#credential-boundary)
+- [openProfiler desktop behavior](https://github.com/opensoft/openProfiler/blob/main/README.md#windows-gpt-app)
+- [openProfiler credential boundary](https://github.com/opensoft/openProfiler/blob/main/SECURITY.md#credential-boundary)
 - [Company credential broker proposal](https://github.com/opensoft/openProfiler/pull/20/files)
 - [xFactory credential binding template](https://github.com/opensoft/xFactory-Agents-Credential-Registry/blob/c004d69/templates/credential-binding.yaml)
 - [xFactory provider account template](https://github.com/opensoft/xFactory-Agents-Credential-Registry/blob/c004d69/templates/provider-account.yaml)

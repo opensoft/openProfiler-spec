@@ -11,6 +11,17 @@ at `code/`. Start with the assembly to see the matching versions together.
 - [Implementation tasks](specs/002-shared-account-status/tasks.md)
 - [Credential broker CLI contract](docs/broker-cli.md)
 
+## Proposed company profile and vault features
+
+The [openBenches 1.8 qualification](releases/README.md#openbenches-18-qualification)
+connects these five proposals to the consumer's acceptance tests.
+
+- [003 · Company Profile Catalog and Provisioning](specs/003-company-profile-provisioning/spec.md)
+- [004 · Hosted Credential Broker and Vault Adapters](specs/004-hosted-credential-broker/spec.md)
+- [005 · API Connection Management](specs/005-api-connection-management/spec.md)
+- [006 · Credential Synchronization, Renewal and Revocation](specs/006-credential-lifecycle/spec.md)
+- [007 · Headless CLI, SDK and openBenches Integration](specs/007-headless-openbenches-integration/spec.md)
+
 Preserve the original bytes of the [imported brainstorm documents](docs/ideation/brainstorm/).
 Keep formatter runs outside that directory.
 

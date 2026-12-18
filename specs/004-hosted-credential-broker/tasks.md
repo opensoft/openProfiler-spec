@@ -6,16 +6,23 @@ Task IDs are local to 004. Resolve paths and run commands from openProfiler-code
 
 ## Implementation checkpoint
 
-The first four tasks cover the policy library and its synthetic contract tests.
+The first six tasks cover the policy library, versioned Azure reader and single-use gateway handoff.
 The initial permission suite compiled and failed both positive assertions against
 a deny-only implementation. The implemented suite passes for separate reader,
 user, publisher, maintainer and status-manager identities. It also checks a
 withdrawal during preparation and a subsequent attempt after reactivation.
 
 The library requires an authenticated service adapter and checks the original
-principal, account, operation and current binding before handoff. The versioned
-vault adapter starts at T005. Hosted route integration belongs to T015. Live
-qualification and provider access remain pending.
+principal, account, operation and current binding before handoff. The adapter exchanges the projected workload identity for access to a
+company-specific vault. It accepts only an explicit version from the trusted binding.
+The gateway consumes its operation-bound handle once, checks admission before the
+vault read and rechecks after it. Unused handles expire after 30 seconds. A process
+restart discards all handles.
+
+Three handoff assertions initially failed with delivery disabled. The completed
+suite verifies concurrent redemption, changed permissions, expiration, denial and
+response validation using synthetic data. The durable publication journal starts at
+T007. Hosted routes belong to T015. Live Azure and provider qualification remain pending.
 
 ## Foundation
 
@@ -31,9 +38,9 @@ FR-001, FR-002, FR-003, FR-004 → SC-001 · Starts after T002.
 
 - [x] T004 [US1] [O] Resolve server-owned references and trusted caller context, reject arbitrary locations and recheck scoped 002 decisions immediately before delivery — files: `crates/open-profiler-vault/src/policy.rs`, `crates/open-profiler-vault/src/status.rs`, `crates/open-profiler-vault/src/binding.rs`, `crates/open-profiler-vault/src/lib.rs` — verify: `cargo test -p opensoft-open-profiler-vault --test permission`
 
-- [ ] T005 [US1] [O] Add a version-addressed Azure Key Vault adapter with managed or workload identity and a protected gateway handoff — files: `crates/open-profiler-vault/src/azure.rs`, `crates/open-profiler-vault/src/delivery.rs`, `crates/open-profiler-vault/src/lib.rs`, `crates/open-profiler-vault/tests/handoff.rs` — verify: `cargo test -p opensoft-open-profiler-vault --test handoff`
+- [x] T005 [US1] [O] Add a version-addressed Azure Key Vault adapter with managed or workload identity and a protected gateway handoff — files: `crates/open-profiler-vault/src/azure.rs`, `crates/open-profiler-vault/src/delivery.rs`, `crates/open-profiler-vault/src/lib.rs`, `crates/open-profiler-vault/tests/handoff.rs` — verify: `cargo test -p opensoft-open-profiler-vault --test handoff`
 
-- [ ] T006 [US1] [S] Attempt a stale handle, wrong audience, denied vault and wrong account without exposing secrets or bypassing status. Include a positive control and denial assertions — files: `crates/open-profiler-vault/tests/handoff.rs`, `crates/open-profiler-vault/tests/support/` — verify: `cargo test -p opensoft-open-profiler-vault --test handoff`
+- [x] T006 [US1] [S] Attempt a stale handle, wrong audience, denied vault and wrong account without exposing secrets or bypassing status. Include a positive control and denial assertions — files: `crates/open-profiler-vault/tests/handoff.rs`, `crates/open-profiler-vault/tests/support/` — verify: `cargo test -p opensoft-open-profiler-vault --test handoff`
 
 ## Story 2 — Publish and reconcile
 

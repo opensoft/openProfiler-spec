@@ -26,6 +26,20 @@ Sources inspected include FarHeap/Hermes-Install's `k8s/prod/workloads/deploymen
 
 Use the existing native activation boundaries. Windows switch and undo stop a provider process and replace credentials, so managed admission must be checked first, against the exact target. Preserve local-only operation and its rollback file protection. For the first release, show dated results while the appropriate authenticated scope is current. Hide status when access or scope cannot be verified. Refresh on open and on demand. Treat failures explicitly and avoid an offline status store. Considered push notifications and admission from cached lists. A refresh plus the fresh decision meets the feature's timing and avoids admitting queued work against an old decision. [Desktop switch and undo behavior](https://github.com/opensoft/openProfiler/blob/main/README.md#windows-gpt-app) · [Credential rules](https://github.com/opensoft/openProfiler/blob/main/SECURITY.md#credential-boundary)
 
-## Setup decisions to record during implementation
+## Setup decisions and remaining verification
 
-T001 records the actual service issuer, audience, subject-to-grant mapping, account reference source, grant publisher and revocation acknowledgement, deployment target, and scope validity policy. T002 records the pilot image and commit pins and the launch path for each enabled consumer in `runtime-targets.md`. These are deployment inputs to the design and require verification against the selected pilot.
+The [baseline](tasks.md#evidence-baseline) records the delivered implementation of
+002. This reconciliation preserves the existing HTTP contract and does not
+introduce a new product behavior. No separate OpenSpec change is tracked in this
+spec revision.
+
+The pilot used a hosted PostgreSQL writer and a dedicated Keycloak issuer.
+Company, provider and account reference identify a decision. The publisher
+submits a complete company projection. Acknowledge a grant change or withdrawal
+only after the service accepts the new generation. Expired authority blocks use.
+[QA renewal](spec.md#qa-binding-renewal) can extend only matching unexpired policy.
+
+T001 and T002 keep exact owner, audience, subject, scope, runtime and installation
+references in protected deployment records. Revalidate them for the candidate.
+The [task ledger](tasks.md) contains the public pilot summary and outstanding
+route, isolation and recovery checks.

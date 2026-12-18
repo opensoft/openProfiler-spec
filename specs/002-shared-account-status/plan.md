@@ -6,6 +6,10 @@
 
 **Specification** [Shared Company Account Status](spec.md)
 
+**Release** [v0.2.0 MVP](../../releases/v0.2.0.md). This plan records the design.
+The [task ledger](tasks.md) reconciles the original sequence with the delivered
+code and separate pilot tests. The combined release exercise is outstanding.
+
 ## Summary
 
 Host an openProfiler-owned HTTPS service in the cloud. Each deployment selects one writable PostgreSQL, MariaDB, or MySQL database as its authority for company provider account status. An operator changes the status in the openProfiler desktop app. The app's native backend, Hermes, and domainXfactory workers read the same account reference, status, and revision. Before each new managed activation or work unit, the consumer obtains a fresh decision for its selected account and continues through its existing credential and readiness checks.
@@ -25,14 +29,15 @@ Host an openProfiler-owned HTTPS service in the cloud. Each deployment selects o
 
 ```text
 openProfiler/
-  crates/open-profiler-account-status/   new service, migrations, and integration tests
-  crates/open-profiler-core/src/lib.rs   profile identity, activation, and rollback primitives
-  src-tauri/src/account_status.rs       new native session, profile mapping, and client module
-  src-tauri/src/lib.rs                  inventory, status commands, and guarded activation
-  src/App.tsx                          company inventory and operator actions
-  src/types.ts                         non-secret desktop response types
-  .github/workflows/ci.yml              service, UI, and platform verification
-  specs/002-shared-account-status/      spec, plan, contract, scenarios, and tasks
+  spec/specs/002-shared-account-status/  spec, plan, contract, scenarios and tasks
+  spec/releases/                        MVP criteria and roadmap
+  code/crates/open-profiler-account-status/  service, migrations and HTTP tests
+  code/crates/open-profiler-core/         profile identity, activation and rollback
+  code/src-tauri/src/                     native sessions, mapping and guarded commands
+  code/src/                               inventory, actions, types and UI tests
+  code/integrations/                      workload client and HTTPS smoke
+  code/.github/workflows/ci.yml           service, UI and platform checks
+  .github/workflows/                      assembly checks, Windows signing and releases
 ```
 
 ## Governing Boundaries
@@ -48,7 +53,7 @@ openProfiler/
 
 1. Add the service crate with migrations, OIDC validation, a resolver for company account registrations and effective grants, and the status API. Query registrations and effective grants alongside status on the configured writer. Serialize edits against the registered account row, including the first decision. Publish a status change only after commit.
 2. Add native desktop login and a bounded client for status, edit, and admission. Resolve each managed local profile to a registered company provider account through trusted enrollment and provider identity evidence where supported. An operator can manage an enrolled account even if the device has no usable local credential for it.
-3. Add a company view in `src/App.tsx` for Active, Paused, Unknown, and lookup failures. Support explicit refresh and show the last successful check. Use one action ID per operator action. Retain it for an uncertain save retry, discard late responses from older revisions or former company sessions, and require a new user action on conflict.
+3. Add a company view in `src/CompanyAccounts.tsx`, mounted by `src/App.tsx`, for Active, Paused, Unknown, and lookup failures. Support explicit refresh and show the last successful check. Use one action ID per operator action. Retain it for an uncertain save retry, discard late responses from older revisions or former company sessions, and require a new user action on conflict.
 4. Guard the generic activation and Windows switch and undo commands in `src-tauri/src/lib.rs`. Resolve and verify the target under the local activation guard, obtain the decision before any credential write or provider shutdown, and revalidate the target used by the mutation. Treat switch and undo as single managed operations. Preserve the existing discard-rollback command and local-only workflow. Update core rollback provenance only as needed to associate the actual backup with its managed account and safely handle existing backups.
 
 ### Hermes

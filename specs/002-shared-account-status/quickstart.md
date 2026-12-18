@@ -2,11 +2,20 @@
 
 Run this scenario after the implementation tasks provide a service image, test identity issuer, and consumer builds. Use disposable PostgreSQL, MariaDB, and MySQL databases and synthetic account references in CI. Run the same migration, storage, and API conformance scenarios on all three. Use QA credentials through each runtime's existing provider setup only where testing an actual provider call is authorized. An account's credential is never transported by this feature.
 
+Use the [MVP matrix](../../releases/v0.2.0.md) and [task ledger](tasks.md) to
+record the candidate and outcomes. Keep protected configuration and raw receipts
+in the QA environment. Record a sanitized failure or pending result for any
+missing scenario.
+
 ## Setup
 
 1. Deploy the service with one explicitly selected engine and a TLS-verified writer connection. Apply the matching migrations and verify readiness. Run the combined consumer walkthrough on the actual hosted pilot database. Configure one HTTPS origin and one approved issuer and audience for the pilot. Verify read, manage, and use permissions for two desktop operators, one Hermes identity, and two separate factory identities.
 2. Publish a complete first grant revision. Register ten Claude accounts for the two desktop views. Link two local aliases to A, and a similarly named profile to a different account. Give Hermes and factory one access to A and B in the pilot environment using valid bindings. Give factory two access only to B. Ensure every consumer uses the same origin and canonical account references.
 3. Open both desktop apps. Verify the initial Unknown view and absence of a saved revision. Initialize A and B to Active and set deliberate statuses for the remaining accounts. Verify A and B pass the local readiness checks for the consumers assigned to them. Record build and deployment pins and the grant revision.
+
+4. Separately prepare a managed Codex target and an alternate profile in an
+   isolated Windows guest. Confirm the target has an Active decision, a use
+   grant and a working local login. Keep the ten-account Claude fixture intact.
 
 ## Exercise the Common Status
 
@@ -24,3 +33,25 @@ Run this scenario after the implementation tasks provide a service image, test i
 Test clean installation and upgrade where a previous schema exists. On every engine, verify case-distinct identifiers, grant withdrawal, concurrent first decisions, atomic audit and status writes, replay after uncertain commit, and visibility of an acknowledged pause from a separate service connection. Test interrupted migration recovery, including implicit DDL commits on MariaDB and MySQL. For each hosted configuration being qualified, exercise writer outage and failover. Confirm the service resumes on the recovered writer with acknowledged revisions intact, or remains unavailable while the operator reconciles state.
 
 Capture scoped status reads, operation outcomes, and sanitized transition history. Include timestamps or operation IDs showing where admission occurred. Record the running-state and provider launch counts in the denied cases. Qualify every enabled runtime route for the pilot before marking the integration complete.
+
+## Candidate evidence
+
+1. Install the signed Windows package in an isolated guest and verify the
+   installer and executable signatures and hashes. Sign in to two independent
+   desktop sessions. Cancel and retry one login. Verify the second session
+   completes its own callback and both views are readable.
+2. Repeat the common scenario with Medx and Ledger trading the restricted role
+   so each proves denial and success. Also run with both authorized alongside
+   Hermes. For each approved route capture the account alias, operation ID,
+   revision, grant generation, queue result, provider start count and outcome.
+   Record zero new OmniRoute completions on a denied Hermes turn.
+3. In the guest, switch away from the Active Codex target to create a real
+   Undo receipt. Pause the saved target. Verify a denied Undo leaves the process,
+   active credential, backup and receipt unchanged. Reactivate the target.
+   Simulate a refused graceful close and verify the receipt remains usable.
+   Exit only the guest provider, retry Undo under normal identity checks and
+   confirm restore, relaunch and receipt consumption. Separately test a denied
+   direct switch to the paused target with the same no-change assertions.
+4. Attach the candidate identifiers, timestamps, pass, fail or pending outcome,
+   reviewer and sanitized evidence reference for each SC and MVP row to T028.
+   Keep missing evidence pending. Never include tokens or credential material.

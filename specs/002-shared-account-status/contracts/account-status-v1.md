@@ -15,6 +15,18 @@ For the routes below, the company prefix is `/v1/companies/{company_id}`. The ac
 
 An account record contains `company_id`, `provider`, `account_ref`, `status` (`active`, `paused`, or `unknown`), `revision` (positive decimal string or null), and `display_name` when available. Revisions are decimal strings to preserve exact values in JavaScript. List returns `accounts` and `next_cursor` (nullable). Clients retain their local account-to-profile mappings.
 
+Each entry in the list also includes a boolean `can_manage` for this caller
+and account. It is true only for an authenticated human with a management
+grant for that exact account. Use permission and local credential readiness
+are separate. Neither grants management permission.
+
+Show **Read only** in place of Set active, Pause and Reactivate unless
+`can_manage` is explicitly true. Older services may omit the field. Deploy
+the service first to preserve managers' controls during upgrades. A successful
+refresh that removes management permission also clears any pending edit
+retry for that account. The service rechecks current authorization on every write and replay.
+The field appears only in the list response.
+
 A write body is `{"desired_status":"paused","expected_revision":"7","request_id":"<UUID>"}`. Use `expected_revision:null` for initialization. A 200 response contains `account` (current record), `outcome` (`applied`, `noop`, or `replayed`), and `accepted_revision` (the revision of the accepted original request). A replay can have a newer `account.revision`. A lost acknowledgement is retried with the same request ID and body. A new operator decision uses a new request ID and current revision.
 
 An admission body is `{"operation_id":"<UUID>","operation_kind":"job"}`. Kinds are `activation`, `desktop_switch`, `desktop_undo`, `job`, `turn`, and `account_reselect`. A 200 reply contains `account`, echoed `operation_id` and `operation_kind`, and `decision` (`allow`, `paused`, or `unknown`). An allow applies only to the pending operation and exact requested account. Consumers call during immediate execution, reject late or mismatched replies, and never reuse a prior reply for another operation. Cancelling a pending operation discards its reply. Work already admitted may complete.

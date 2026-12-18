@@ -1,0 +1,59 @@
+# Implementation tasks for Company Profile Catalog and Provisioning
+
+[Plan](plan.md) · [Requirements](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/003-company-profile-provisioning/spec.md) · **Pending implementation**
+
+Task IDs are local to 003. Resolve paths and run commands from openProfiler-code. The proposed package and test targets are created by these tasks. Work in order. Within each story, capture the failing behavior in a fixture first, then make it pass. For each failing case, run the listed command without `--no-run` as well. Confirm a failed assertion for the missing behavior, then require a passing rerun after implementation. A compile failure alone is insufficient. The final evidence checks cover the full feature.
+
+## Foundation
+
+- [ ] T001 [O] Register the workspace package, include locked tests and Clippy in CI and add the minimum library dependencies for catalog authorization and manifest reconciliation — files: `.github/workflows/ci.yml`, `Cargo.toml`, `Cargo.lock`, `crates/open-profiler-catalog/Cargo.toml`, `crates/open-profiler-catalog/src/lib.rs` — verify: `cargo check -p opensoft-open-profiler-catalog`
+
+- [ ] T002 [S] Build synthetic fixtures and a negative control for catalog authorization and manifest reconciliation that detects accidental secret output — files: `crates/open-profiler-catalog/tests/support/`, `crates/open-profiler-catalog/tests/fixtures.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --test fixtures`
+
+## Story 1 — Filter before discovery
+
+FR-001, FR-002, FR-003 → SC-001 · Starts after T002.
+
+- [ ] T003 [US1] [S] Exercise two linked identities, guessed IDs and cross-company paging with a hidden sentinel. Add the failing contract case and retain its baseline result — files: `crates/open-profiler-catalog/tests/catalog_scope.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --test catalog_scope --no-run`
+
+- [ ] T004 [US1] [O] Resolve a trusted repository per company and filter on verified issuer, subject, client and numeric GitHub identity before paging — files: `crates/open-profiler-catalog/src/source.rs`, `crates/open-profiler-catalog/src/policy.rs`, `crates/open-profiler-catalog/src/lib.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --test catalog_scope`
+
+- [ ] T005 [US1] [O] Validate stable account references, aliases and provider mappings and reject secret-bearing catalog records — files: `crates/open-profiler-catalog/src/identity.rs`, `crates/open-profiler-catalog/src/lib.rs`, `crates/open-profiler-catalog/tests/discovery.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --test discovery`
+
+- [ ] T006 [US1] [S] Reject malformed references and confirm hidden and missing responses match across all filters. Include a positive control and denial assertions — files: `crates/open-profiler-catalog/tests/discovery.rs`, `crates/open-profiler-catalog/tests/support/` — verify: `cargo test -p opensoft-open-profiler-catalog --test discovery`
+
+## Story 2 — Review and apply
+
+FR-004, FR-005, FR-006, FR-007 → SC-002 · Starts after T006.
+
+- [ ] T007 [US2] [S] Attempt an expired review, changed grant, cancelled import, path collision and existing personal login. Add the failing contract case and retain its baseline result — files: `crates/open-profiler-catalog/tests/preview.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --test preview --no-run`
+
+- [ ] T008 [US2] [O] Bind the selected set and grant generation to a review and recheck its actor and revision before returning metadata — files: `crates/open-profiler-catalog/src/review.rs`, `crates/open-profiler-catalog/src/lib.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --test preview`
+
+- [ ] T009 [US2] [O] Compare canonical and legacy paths, protect symlinks and replace reviewed manifests atomically per profile with readiness pending — files: `crates/open-profiler-catalog/src/manifest.rs`, `crates/open-profiler-catalog/src/lib.rs`, `crates/open-profiler-catalog/tests/apply.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --test apply`
+
+- [ ] T010 [US2] [S] Interrupt a two-profile import, resolve one collision and prove two reruns preserve aliases and unrelated files. Include a positive control and denial assertions — files: `crates/open-profiler-catalog/tests/apply.rs`, `crates/open-profiler-catalog/tests/support/` — verify: `cargo test -p opensoft-open-profiler-catalog --test apply`
+
+## Story 3 — Reconcile access
+
+FR-002, FR-004, FR-006, FR-007 → SC-003 · Starts after T010.
+
+- [ ] T011 [US3] [S] Remove access after import, then rename another alias and replay an outdated publisher generation. Add the failing contract case and retain its baseline result — files: `crates/open-profiler-catalog/tests/withdrawal.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --test withdrawal --no-run`
+
+- [ ] T012 [US3] [O] Reconcile the complete authorized grant projection without dropping unrelated factory assignments or editing shared status — files: `crates/open-profiler-catalog/src/projection.rs`, `crates/open-profiler-catalog/src/lib.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --test withdrawal`
+
+- [ ] T013 [US3] [O] Retain managed markers after revocation and clear the old protected view on company change or unavailable authority — files: `crates/open-profiler-catalog/src/reconcile.rs`, `crates/open-profiler-catalog/src/lib.rs`, `crates/open-profiler-catalog/tests/resync.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --test resync`
+
+- [ ] T014 [US3] [S] Verify denied aliases stay managed after reactivation and an independent personal profile still opens offline. Include a positive control and denial assertions — files: `crates/open-profiler-catalog/tests/resync.rs`, `crates/open-profiler-catalog/tests/support/` — verify: `cargo test -p opensoft-open-profiler-catalog --test resync`
+
+## Integration
+
+- [ ] T015 [O] Expose scoped list, preview and apply routes with authenticated actor context. Test stale previews through the service boundary — files: `crates/open-profiler-catalog/src/http.rs`, `crates/open-profiler-catalog/src/lib.rs`, `crates/open-profiler-account-status/Cargo.toml`, `crates/open-profiler-account-status/src/http.rs`, `crates/open-profiler-account-status/src/main.rs`, `crates/open-profiler-account-status/tests/catalog_http.rs`, `Cargo.lock` — verify: `cargo test -p opensoft-open-profiler-account-status --test catalog_http`
+
+## Release qualification
+
+Requires T015 and all three stories. Use an approved external evidence directory for the last task. A passing fixture test cannot substitute for that receipt.
+
+- [ ] T016 [O] Build a receipt verifier with negative tests for missing evidence, mixed revisions and synthetic results. Run the full suite — files: `crates/open-profiler-catalog/src/bin/verify-catalog-evidence.rs`, `crates/open-profiler-catalog/tests/evidence.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --tests`
+
+- [ ] T017 [O] Compare approved live authorized sets and manifest outcomes for two independent companies and record a reversible migration rehearsal. Record only redacted compatibility and decision references — files: `crates/open-profiler-catalog/qualification.md` — verify: `cargo run -p opensoft-open-profiler-catalog --bin verify-catalog-evidence -- --require-live --evidence "$OPENPROFILER_EVIDENCE" --record crates/open-profiler-catalog/qualification.md`

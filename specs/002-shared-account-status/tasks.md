@@ -45,7 +45,7 @@ task results.
 
 ## Phase 3. Manage an account from openProfiler
 
-- [ ] T011 The signed candidate exercised first decision, offline local use, and process and credential invariants on paused switch and Undo. Native tests cover aliases, enrollment loss, provenance and callback handling. Add renamed and unlinked profile regressions.
+- [ ] T011 [US1] The signed candidate exercised first decision, offline local use, and process and credential invariants on paused switch and Undo. Native tests cover aliases, enrollment loss, provenance and callback handling. Add renamed and unlinked profile regressions.
 - [x] T012 [US1] Implement native browser sign-in with PKCE, scoped session, typed status requests and trusted bindings in `src-tauri/src/account_status.rs` and `lib.rs`. Missing configuration after enrollment blocks managed use. Callback path, state, split reads and rejection have tests.
 - [x] T013 [US1] Deliver company inventory, first decision, pause, reactivate, refresh, last check and unavailable state in `src/CompanyAccounts.tsx` and `src/types.ts`, mounted by `src/App.tsx`. The UI distinguishes credential presence from status. Runtime readiness requires a separate check. The desktop fix also covers button contrast and sign-in retry.
 - [ ] T014 [US1] Verify the activation boundary. Generic activation, Windows switch and Undo serialize and authorize the target before replacement or shutdown. Core code rechecks identity. Finish T011 and prove legacy backup handling, changed-target rejection and discard behavior on the candidate.
@@ -65,13 +65,13 @@ task results.
 
 - [x] T023 [US3] Exercise uncertain replies, conflict, stale and delayed responses and scope changes in `src/account-status.test.tsx`. The HTTP suite independently verifies transaction effects, retry and audit counts.
 - [x] T024 [US3] Retry the original action and payload, display the current revision on conflict, suppress old responses and clear protected state on session or scope loss in `src/CompanyAccounts.tsx` and the native client.
-- [ ] T025 [US3] Two operators, stale conflict, exact audit, replay, no-op, callback cancellation, expiry, empty scope and offline behavior passed in the scoped runs. The three-engine trial covered both lost responses and the frontend suite covered delayed replies within and across companies. Retain the extra tests and complete the T008 lock race and live company switch.
+- [ ] T025 [US3] Two operators, stale conflict, exact audit, replay, no-op, callback cancellation, expiry, empty scope and offline behavior passed in the scoped runs. The three-engine trial covered both lost responses and the frontend suite covered delayed replies within and across companies. Retain the extra tests and complete the T008 lock race. Verify a readable all-paused desktop inventory with zero eligible managed accounts. Switch between live test companies with a late reply in flight.
 
 ## Phase 6. Qualify the release
 
 - [x] T026 Run the code CI matrix. Frontend test and build, Rust core, Tauri shell, Windows core and shell, and three engine jobs passed. Each engine runs the real HTTP suite and HTTPS smoke. Run the expanded T004 vectors in CI when available. All seven jobs also passed on candidate code 4a72f39. Repeat at the release pins after changes.
 - [ ] T027 Three engines recovered from partial DDL and restart. Isolated PostgreSQL promotion preserved acknowledged state, audit and replay. The candidate refused all four probes without a writer and against the standby. Rehearse hosted controller, TLS and routing recovery in an isolated deployment. Complete migration metadata recovery and the operator runbook.
-- [ ] T028 The signed QA build and code CI passed. Both packages installed on clean guests, but ordinary launch failed. Resolve the WebView2 mismatch and repeat clean launch without a guest override. Complete the outstanding scenario and deployment checks, reconcile release pins, verify final distribution signing and rollback, and record the owner decision before publication.
+- [ ] T028 The signed QA build and code CI passed. Both packages installed on clean guests, but ordinary launch failed. Diagnose and correct the startup failure. Require clean launches from both packages without a runtime override. Complete the outstanding scenario and deployment checks, reconcile release pins, verify final distribution signing and rollback, and record the owner decision before publication.
 
 ## Dependencies
 

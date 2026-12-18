@@ -13,8 +13,9 @@ initial proposed file layout.
 ## Candidate evidence · 18 December 2026
 
 The [signed candidate record](../../releases/v0.2.0-qa-2026-12-18.md) covers
-two clients, Windows Undo, the three hosted runtime routes, scoped authorization
-and three database engines. Use its build pins and open checks for release
+two devices, Windows switch and Undo, the three hosted runtime routes,
+scoped authorization, three database engines and isolated failover. The
+clean Windows startup failure blocks release. Use its build pins and open checks for release
 decisions. The original implementation baseline below explains the earlier
 task results.
 
@@ -38,17 +39,17 @@ task results.
 - [ ] T005 Qualify schema recovery. The service applies `migrations/postgres/0001_status.sql` or `migrations/mysql/0001_status.sql` on clean databases. The candidate verified primary keys, status and revision consistency, and InnoDB after an interrupted DDL script and restart. Exercise interruption inside the migration runner with its migration metadata present. Test upgrade from each supported predecessor or record why none applies.
 - [ ] T006 Complete identity boundary tests. `src/auth.rs` and the HTTP suite exercise token verification, stale keys, audience, expiry and separate publisher, manager and workload rights. Add explicit wrong issuer, principal substitution and grant-narrowing cases at the approved issuer configuration.
 - [ ] T007 Complete projection lifecycle tests. `src/http.rs`, `src/store.rs` and `src/renewal.rs` implement authenticated whole-company publication, withdrawal and guarded renewal. Tests cover old generations, changed grants, uninitialized accounts and expiry. Verify identical and conflicting duplicate generations and interrupted publication preserve the last acknowledged scope.
-- [ ] T008 Finish testing real transactions through `tests/http_status.rs` on all three engines. Concurrent first decisions on separate connections yield one winner. Tests cover no-op, cycling, replay before and after reactivation, case-distinct keys, fresh reads and rollback after injecting an audit failure. The concurrent test uses `tokio::join!`. Force overlap at a synchronization barrier on every engine to verify the lock race deterministically.
-- [ ] T009 Verify commit outcomes for scoped reads, compare-and-set edits, accepted request IDs and transitions in `src/store.rs`. The service reads the writer and commits the edit, audit and replay record together. SQLx errors currently surface as unavailable. The client retries uncertain outcomes with the same request ID. Distinguish a known rollback from an ambiguous commit and inject a dropped commit acknowledgement on every engine. Correlate the resulting audit and replay in T025.
+- [ ] T008 The HTTP suite covers first decisions, replay, no-op and audit rollback. An external barrier released competing clients together on every engine and observed one winner. Still force overlapping database transactions in the suite.
+- [ ] T009 Both lost HTTP replies and lost database commit acknowledgements were exercised on all three engines. After independent commit visibility, losing a database reply returned 503 and same-ID replay preserved one transition. Keep a reproducible regression for each engine and distinguish the known rollback path from uncertain commit in the service.
 - [x] T010 Serve list, detail, edit, admission, publication and readiness in `src/http.rs` and `src/main.rs`. The [service configuration](https://github.com/opensoft/openProfiler-code/blob/0c517697ad4729ac093e9e36e51431001ab82a74/crates/open-profiler-account-status/README.md) documents engine selection and verified writer TLS. HTTP and HTTPS integration tests pass. Run the remaining cross-client vectors under T004.
 
 ## Phase 3. Manage an account from openProfiler
 
-- [ ] T011 [US1] Complete desktop regressions. Native tests cover managed path aliases, enrollment loss, local Undo provenance and callback handling. UI tests cover eligibility and unavailable state. Add renamed and unlinked profiles, first decision, local-only outage use and process and credential invariants for denied switch and Undo.
+- [ ] T011 [US1] The signed candidate exercised first decision, offline local use, and process and credential invariants on paused switch and Undo. Native tests cover aliases, enrollment loss, provenance and callback handling. Add renamed and unlinked profile regressions.
 - [x] T012 [US1] Implement native browser sign-in with PKCE, scoped session, typed status requests and trusted bindings in `src-tauri/src/account_status.rs` and `lib.rs`. Missing configuration after enrollment blocks managed use. Callback path, state, split reads and rejection have tests.
 - [x] T013 [US1] Deliver company inventory, first decision, pause, reactivate, refresh, last check and unavailable state in `src/CompanyAccounts.tsx` and `src/types.ts`, mounted by `src/App.tsx`. The UI distinguishes credential presence from status. Runtime readiness requires a separate check. The desktop fix also covers button contrast and sign-in retry.
 - [ ] T014 [US1] Verify the activation boundary. Generic activation, Windows switch and Undo serialize and authorize the target before replacement or shutdown. Core code rechecks identity. Finish T011 and prove legacy backup handling, changed-target rejection and discard behavior on the candidate.
-- [ ] T015 [US1] Two signed clients in one Windows Sandbox agreed after explicit refresh with ten Claude rows. Paused Undo preserved process and files. Reactivation allowed restore and relaunch after the tray process exited. Repeat with separate operators on two devices, confirm nine unchanged accounts and correlate revisions with the three runtimes. Finish SC-001, SC-006 and SC-007 coverage with alias and same-name controls, status-only and unusable logins, local offline use and paused switch.
+- [ ] T015 [US1] The signed Windows candidate passed the two-device scenario with separate operators and all three QA runtimes. Verified nine unchanged controls, aliases, same-name separation, status-only rows, empty credentials, offline local use, paused switch and Undo. See the dated candidate evidence. Provider login readiness beyond file checks remains in T020.
 
 ## Phase 4. Respect status in Hermes and the factories
 
@@ -58,19 +59,19 @@ task results.
 - [ ] T019 [US2] Resolve the xFactory-Hermes job/run API separately. Trace claim and run creation to the selected provider launcher and test denial and recovery, or document a verified pilot exclusion. The company-agent gateway test cannot establish this.
 - [ ] T020 [US2] Confirm the worker pin and readiness chain. The pilot used separate workload bindings and worker-local login. Verify the exact OmniWorker preflight, managed classification, principal and profile configuration against the Omnigent installation pin, including a failed provider login.
 - [x] T021 [US2] Publish separate scoped QA assignments. The pilot used distinct Hermes, Medx and Ledger workload principals with factory and role restrictions. Provider credentials stayed with the runtimes. Each factory denied a paused job before invocation and completed an authorized Claude turn after reactivation. Recheck current pins under T002.
-- [ ] T022 [US2] All three QA consumers read the same Paused and Active revisions. Medx returned an admitted response during pause. Kubernetes recorded Job completion after reactivation. Ledger lost access across reactivation until regranted. Isolated outage probes denied starts. Complete SC-002, SC-003 and workload SC-005 across the T002 inventory, including selection, queue recovery, provider start counts and full-path outage tests.
+- [ ] T022 [US2] Both desktops and the three QA routes agreed in a single cycle. Both restricted factory roles were tested in separate withdrawals. An admitted response arrived during pause and fresh work succeeded after reactivation. Complete the route inventory, workload identity matrix, account reselection within the enrolled set, application queue recovery and launch counters. Track full-path outage evidence separately from isolated gate probes.
 
 ## Phase 5. Recover from races and dropped responses
 
 - [x] T023 [US3] Exercise uncertain replies, conflict, stale and delayed responses and scope changes in `src/account-status.test.tsx`. The HTTP suite independently verifies transaction effects, retry and audit counts.
 - [x] T024 [US3] Retry the original action and payload, display the current revision on conflict, suppress old responses and clear protected state on session or scope loss in `src/CompanyAccounts.tsx` and the native client.
-- [ ] T025 [US3] Two PKCE sessions verified empty scope, stale conflict, replay, no-op and the exact two-transition audit for one cycle. Complete SC-004 and desktop SC-005. Force competing initialization and acknowledgement loss. Deliver revision 2 after 3 within a company and across a company change. Verify expiry, all paused and zero managed starts on outage.
+- [ ] T025 [US3] Two operators, stale conflict, exact audit, replay, no-op, callback cancellation, expiry, empty scope and offline behavior passed in the scoped runs. The three-engine trial covered both lost responses and the frontend suite covered delayed replies within and across companies. Retain the extra tests and complete the T008 lock race. The signed client showed a readable all-paused inventory and cleared the previous row when switching to a signed-out destination during a delayed refresh. Repeat across two authenticated test companies.
 
 ## Phase 6. Qualify the release
 
 - [x] T026 Run the code CI matrix. Frontend test and build, Rust core, Tauri shell, Windows core and shell, and three engine jobs passed. Each engine runs the real HTTP suite and HTTPS smoke. Run the expanded T004 vectors in CI when available. All seven jobs also passed on candidate code 4a72f39. Repeat at the release pins after changes.
-- [ ] T027 The candidate record includes a repeatable partial DDL and same-writer restart rehearsal on all three engines. Finish the hosted recovery runbook. Exercise writer loss and promotion on an isolated equivalent deployment with unavailable-state denial, operational metrics, acknowledged state and audit recovery. Record pins and configuration references.
-- [ ] T028 The signed QA installers and candidate code matrix passed verification. Close T015, T022, T025 and T027. Review every SC and MVP row and route, reconcile deployment pins, repeat T026 after changes and verify the final signed distribution on a clean guest. Record the release decision before publication or wider enrollment.
+- [ ] T027 Three engines recovered from partial DDL and restart. Isolated PostgreSQL promotion preserved acknowledged state, audit and replay. The candidate refused all four probes without a writer and against the standby. Rehearse hosted controller, TLS and routing recovery in an isolated deployment. Complete migration metadata recovery and the operator runbook.
+- [ ] T028 The signed QA build and code CI passed. Both packages installed on clean guests, but ordinary launch failed. Diagnose and correct the startup failure. Require clean launches from both packages without a runtime override. Complete the outstanding scenario and deployment checks, reconcile release pins, verify final distribution signing and rollback, and record the owner decision before publication.
 
 ## Dependencies
 

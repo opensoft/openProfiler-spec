@@ -12,12 +12,11 @@ initial proposed file layout.
 
 ## Candidate evidence · 18 December 2026
 
-The [signed candidate record](../../releases/v0.2.0-qa-2026-12-18.md) covers
-two devices, Windows switch and Undo, the three hosted runtime routes,
-scoped authorization, three database engines and isolated failover. The
-clean Windows startup failure blocks release. Use its build pins and open checks for release
-decisions. The original implementation baseline below explains the earlier
-task results.
+The [signed retest on assembly 4677ce9](../../releases/v0.2.0-qa-4677ce9.md)
+passed clean startup, two-device status, the three tested runtime paths and
+Windows switch and Undo. The [earlier QA record](../../releases/v0.2.0-qa-2026-12-18.md)
+also covers scoped authorization, database engines and isolated failover.
+Keep the records separate when qualifying the final release pins.
 
 ## Implementation baseline
 
@@ -49,7 +48,7 @@ task results.
 - [x] T012 [US1] Implement native browser sign-in with PKCE, scoped session, typed status requests and trusted bindings in `src-tauri/src/account_status.rs` and `lib.rs`. Missing configuration after enrollment blocks managed use. Callback path, state, split reads and rejection have tests.
 - [x] T013 [US1] Deliver company inventory, first decision, pause, reactivate, refresh, last check and unavailable state in `src/CompanyAccounts.tsx` and `src/types.ts`, mounted by `src/App.tsx`. The UI distinguishes credential presence from status. Runtime readiness requires a separate check. The desktop fix also covers button contrast and sign-in retry.
 - [ ] T014 [US1] Verify the activation boundary. Generic activation, Windows switch and Undo serialize and authorize the target before replacement or shutdown. Core code rechecks identity. Finish T011 and prove legacy backup handling, changed-target rejection and discard behavior on the candidate.
-- [ ] T015 [US1] The signed Windows candidate passed the two-device scenario with separate operators and all three QA runtimes. Verified nine unchanged controls, aliases, same-name separation, status-only rows, empty credentials, offline local use, paused switch and Undo. See the dated candidate evidence. Provider login readiness beyond file checks remains in T020.
+- [ ] T015 [US1] Both signed candidates passed the two-device scenario with separate operators and the three tested QA routes. On 4677ce9 the retest covered nine unchanged controls, aliases, same-name separation, paused switch and Undo. See the earlier record for status-only rows, empty credentials and offline local use. Provider login readiness beyond file checks remains in T020.
 
 ## Phase 4. Respect status in Hermes and the factories
 
@@ -69,9 +68,9 @@ task results.
 
 ## Phase 6. Qualify the release
 
-- [x] T026 Run the code CI matrix. Frontend test and build, Rust core, Tauri shell, Windows core and shell, and three engine jobs passed. Each engine runs the real HTTP suite and HTTPS smoke. Run the expanded T004 vectors in CI when available. All seven jobs also passed on candidate code 4a72f39. Repeat at the release pins after changes.
+- [x] T026 Run the code CI matrix. Frontend test and build, Rust core, Tauri shell, Windows core and shell, and three engine jobs passed. Each engine runs the real HTTP suite and HTTPS smoke. Run the expanded T004 vectors in CI when available. All seven jobs also passed on candidate code 4a72f39 and [b0262bf](https://github.com/opensoft/openProfiler-code/actions/runs/50313679140). Repeat at the release pins after changes.
 - [ ] T027 Three engines recovered from partial DDL and restart. Isolated PostgreSQL promotion preserved acknowledged state, audit and replay. The candidate refused all four probes without a writer and against the standby. Rehearse hosted controller, TLS and routing recovery in an isolated deployment. Complete migration metadata recovery and the operator runbook.
-- [ ] T028 The signed QA build and code CI passed. Both packages installed on clean guests, but ordinary launch failed. Diagnose and correct the startup failure. Require clean launches from both packages without a runtime override. Complete the outstanding scenario and deployment checks, reconcile release pins, verify final distribution signing and rollback, and record the owner decision before publication.
+- [ ] T028 The signed QA build and code CI passed. On assembly 4677ce9 both packages installed on clean guests. Each installed app launched twice without a caller-supplied runtime override. Complete the outstanding scenario and deployment checks, reconcile release pins, verify final distribution signing and rollback, and record the owner decision before publication.
 
 ## Dependencies
 

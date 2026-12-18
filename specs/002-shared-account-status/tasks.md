@@ -65,7 +65,7 @@ task results.
 
 - [x] T023 [US3] Exercise uncertain replies, conflict, stale and delayed responses and scope changes in `src/account-status.test.tsx`. The HTTP suite independently verifies transaction effects, retry and audit counts.
 - [x] T024 [US3] Retry the original action and payload, display the current revision on conflict, suppress old responses and clear protected state on session or scope loss in `src/CompanyAccounts.tsx` and the native client.
-- [ ] T025 [US3] Two operators, stale conflict, exact audit, replay, no-op, callback cancellation, expiry, empty scope and offline behavior passed in the scoped runs. The three-engine trial covered both lost responses and the frontend suite covered delayed replies within and across companies. Retain the extra tests and complete the T008 lock race. Verify a readable all-paused desktop inventory with zero eligible managed accounts. Switch between live test companies with a late reply in flight.
+- [ ] T025 [US3] Two operators, stale conflict, exact audit, replay, no-op, callback cancellation, expiry, empty scope and offline behavior passed in the scoped runs. The three-engine trial covered both lost responses and the frontend suite covered delayed replies within and across companies. Retain the extra tests and complete the T008 lock race. The signed client showed a readable all-paused inventory and cleared the previous row when switching to a signed-out destination during a delayed refresh. Repeat across two authenticated test companies.
 
 ## Phase 6. Qualify the release
 

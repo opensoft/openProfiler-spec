@@ -1,22 +1,35 @@
 # Implementation tasks for Hosted Credential Broker and Vault Adapters
 
-[Plan](plan.md) · [Requirements](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/004-hosted-credential-broker/spec.md) · **Pending implementation**
+[Plan](plan.md) · [Requirements](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/004-hosted-credential-broker/spec.md) · **Implementation in progress**
 
 Task IDs are local to 004. Resolve paths and run commands from openProfiler-code. The proposed package and test targets are created by these tasks. Work in order. Within each story, capture the failing behavior in a fixture first, then make it pass. For each failing case, run the listed command without `--no-run` as well. Confirm a failed assertion for the missing behavior, then require a passing rerun after implementation. A compile failure alone is insufficient. The final evidence checks cover the full feature.
 
+## Implementation checkpoint
+
+The first four tasks cover the policy library and its synthetic contract tests.
+The initial permission suite compiled and failed both positive assertions against
+a deny-only implementation. The implemented suite passes for separate reader,
+user, publisher, maintainer and status-manager identities. It also checks a
+withdrawal during preparation and a subsequent attempt after reactivation.
+
+The library requires an authenticated service adapter and checks the original
+principal, account, operation and current binding before handoff. The versioned
+vault adapter starts at T005. Hosted route integration belongs to T015. Live
+qualification and provider access remain pending.
+
 ## Foundation
 
-- [ ] T001 [O] Register the workspace package, include locked tests and Clippy in CI and add the minimum library dependencies for broker custody, persistence and vault delivery — files: `.github/workflows/ci.yml`, `Cargo.toml`, `Cargo.lock`, `crates/open-profiler-vault/Cargo.toml`, `crates/open-profiler-vault/src/lib.rs` — verify: `cargo check -p opensoft-open-profiler-vault`
+- [x] T001 [O] Register the workspace package, include locked tests and Clippy in CI and add the minimum library dependencies for broker custody, persistence and vault delivery — files: `.github/workflows/ci.yml`, `Cargo.toml`, `Cargo.lock`, `crates/open-profiler-vault/Cargo.toml`, `crates/open-profiler-vault/src/lib.rs` — verify: `cargo check -p opensoft-open-profiler-vault`
 
-- [ ] T002 [S] Build synthetic fixtures and a negative control for broker custody, persistence and vault delivery that detects accidental secret output — files: `crates/open-profiler-vault/tests/support/`, `crates/open-profiler-vault/tests/fixtures.rs` — verify: `cargo test -p opensoft-open-profiler-vault --test fixtures`
+- [x] T002 [S] Build synthetic fixtures and a negative control for broker custody, persistence and vault delivery that detects accidental secret output — files: `crates/open-profiler-vault/tests/support/`, `crates/open-profiler-vault/tests/fixtures.rs` — verify: `cargo test -p opensoft-open-profiler-vault --test fixtures`
 
 ## Story 1 — Authorize one binding
 
 FR-001, FR-002, FR-003, FR-004 → SC-001 · Starts after T002.
 
-- [ ] T003 [US1] [S] Distinguish read, use, publish, maintain and status management with one paused and one allowed account. Add the failing contract case and retain its baseline result — files: `crates/open-profiler-vault/tests/permission.rs` — verify: `cargo test -p opensoft-open-profiler-vault --test permission --no-run`
+- [x] T003 [US1] [S] Distinguish read, use, publish, maintain and status management with one paused and one allowed account. Add the failing contract case and retain its baseline result — files: `crates/open-profiler-vault/tests/permission.rs` — verify: `cargo test -p opensoft-open-profiler-vault --test permission --no-run`
 
-- [ ] T004 [US1] [O] Resolve server-owned references and trusted caller context, reject arbitrary locations and recheck scoped 002 decisions immediately before delivery — files: `crates/open-profiler-vault/src/policy.rs`, `crates/open-profiler-vault/src/binding.rs`, `crates/open-profiler-vault/src/lib.rs` — verify: `cargo test -p opensoft-open-profiler-vault --test permission`
+- [x] T004 [US1] [O] Resolve server-owned references and trusted caller context, reject arbitrary locations and recheck scoped 002 decisions immediately before delivery — files: `crates/open-profiler-vault/src/policy.rs`, `crates/open-profiler-vault/src/status.rs`, `crates/open-profiler-vault/src/binding.rs`, `crates/open-profiler-vault/src/lib.rs` — verify: `cargo test -p opensoft-open-profiler-vault --test permission`
 
 - [ ] T005 [US1] [O] Add a version-addressed Azure Key Vault adapter with managed or workload identity and a protected gateway handoff — files: `crates/open-profiler-vault/src/azure.rs`, `crates/open-profiler-vault/src/delivery.rs`, `crates/open-profiler-vault/src/lib.rs`, `crates/open-profiler-vault/tests/handoff.rs` — verify: `cargo test -p opensoft-open-profiler-vault --test handoff`
 

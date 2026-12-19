@@ -8,7 +8,7 @@
 
 **Release** [v0.2.0 MVP](../../releases/v0.2.0.md). This plan records the design.
 The [task ledger](tasks.md) reconciles the original sequence with the delivered
-code and separate pilot tests. The combined release exercise is outstanding.
+code and the [accepted release evidence](../../releases/v0.2.0.md#release-decision).
 
 ## Summary
 

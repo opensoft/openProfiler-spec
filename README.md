@@ -5,17 +5,17 @@ this repository at `spec/` and the [implementation](https://github.com/opensoft/
 at `code/`. Start with the assembly to see the matching versions together.
 
 - [v0.2.0 published Windows MVP prerelease and acceptance record](releases/v0.2.0.md)
-- [Next proposal · v0.3.0 Company profiles](specs/003-company-profile-provisioning/spec.md)
+- [In qualification · v0.3.0 Company profiles](releases/v0.3.0.md)
 - [Release roadmap through v1.0](releases/README.md)
 - [Shared company account status](specs/002-shared-account-status/spec.md)
 - [Implementation plan](specs/002-shared-account-status/plan.md)
 - [Implementation tasks](specs/002-shared-account-status/tasks.md)
 - [Credential broker CLI contract](docs/broker-cli.md)
 
-## Proposed company profile and vault features
+## Company profile and vault features
 
 The [openBenches 1.8 qualification](releases/README.md#openbenches-18-qualification)
-connects these five proposals to the consumer's acceptance tests.
+connects these five features to the consumer's acceptance tests.
 
 - [003 · Company Profile Catalog and Provisioning](specs/003-company-profile-provisioning/spec.md)
 - [004 · Hosted Credential Broker and Vault Adapters](specs/004-hosted-credential-broker/spec.md)

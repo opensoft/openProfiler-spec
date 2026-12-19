@@ -4,7 +4,7 @@
 
 **Created** 2026-11-22
 
-**Status** Defined for the [v0.2.0 MVP](../../releases/v0.2.0.md). Release qualification is open. See the [evidence and remaining work](tasks.md).
+**Status** Published in the [v0.2.0 Windows MVP prerelease](../../releases/v0.2.0.md) on 19 December 2026 UTC. See the [scope and evidence](tasks.md).
 
 An authorized operator can pause or reactivate a company provider account once in openProfiler. All authorized openProfiler apps, Hermes instances, and domainXfactories can read the same saved status for that account. Each consumer sees only the accounts within its scope. Several accounts can be Active at the same time.
 

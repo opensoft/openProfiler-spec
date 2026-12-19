@@ -1,6 +1,6 @@
 # Implementation plan for Hosted Credential Broker and Vault Adapters
 
-**Feature** 004 · **Proposed milestone** v0.4.0 · [Specification](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/004-hosted-credential-broker/spec.md) · [Task list](tasks.md) · [Design decision](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/openspec/changes/add-hosted-credential-broker/design.md)
+**Feature** 004 · **In qualification** [v0.4.0](../../releases/v0.4.0.md) · [Specification](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/004-hosted-credential-broker/spec.md) · [Task list](tasks.md) · [Design decision](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/openspec/changes/add-hosted-credential-broker/design.md)
 
 ## First deliverable
 
@@ -16,7 +16,7 @@ Require the 003 binding and the 002 authoritative decision for the original auth
 
 ## Implementation structure
 
-Work in the [code leg](https://github.com/opensoft/openProfiler-code). Add `crates/open-profiler-vault/` as a Rust workspace package named `opensoft-open-profiler-vault`. Its paths and test targets below are proposed. Use the existing status contract and audit boundaries. Keep production identities, vault references and raw evidence outside the public repositories.
+Work in the [code leg](https://github.com/opensoft/openProfiler-code). Add `crates/open-profiler-vault/` as a Rust workspace package named `opensoft-open-profiler-vault`. Its paths and test targets are under review in [code PR #18](https://github.com/opensoft/openProfiler-code/pull/18). Use the existing status contract and audit boundaries. Keep production identities, vault references and raw evidence outside the public repositories.
 
 Expose a transport module in this package and compose it into the hosted service in open-profiler-account-status. Inject the existing authenticated scope and decision provider through an interface so the service depends on the new package in one direction. Keep service and user audiences distinct. Enable the new routes only with explicit company configuration.
 
@@ -27,6 +27,13 @@ Store binding, account, approved mode and allowlisted secret locator on the serv
 ## Interface contract
 
 POST /v1/companies/{company}/bindings/{binding}/use accepts operation ID, kind and expected account. Resolve policy and admission server-side immediately before release. Return an operation-bound gateway handle or protected handoff result, never a secret in the ordinary response. Publish accepts a source reference and expected generation through an independent grant. An identical repeat resolves disposition only. A changed replay conflicts. Handles are single-use, short-lived and audience-bound. Recheck before redemption.
+
+The current service uses a co-located 002 check and executes the operation
+through a fixed HTTPS gateway. No handle leaves the service. The embedded
+gateway library separately tests expiry and single redemption. The hosted
+writer accepts only metadata references for publish and reconciliation.
+Use, view, publish and maintain require independent grants. A missing,
+expired or changed policy closes the path.
 
 ## Delivery sequence
 

@@ -7,8 +7,9 @@ while preserving personal logins. [v0.2.0](v0.2.0.md) remains the shared
 account management MVP.
 
 **In qualification** · [v0.4.0 — Hosted vault access](v0.4.0.md)
-covers scoped gateway execution. The live vault and provider checks are pending.
-The publication date is open.
+covers scoped gateway execution. The isolated Azure Key Vault test passed on
+PostgreSQL, MariaDB and MySQL. The live provider run and independent review
+remain open. No publication date has been set.
 
 This repository owns scope and acceptance criteria. The [codeXfactory Releases
 register review](https://github.com/codeXfactory/codeXfactory/pull/647) tracks

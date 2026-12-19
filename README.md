@@ -5,7 +5,7 @@ this repository at `spec/` and the [implementation](https://github.com/opensoft/
 at `code/`. Start with the assembly to see the matching versions together.
 
 - [v0.2.0 published Windows MVP prerelease and acceptance record](releases/v0.2.0.md)
-- [In qualification · v0.3.0 Company profiles](releases/v0.3.0.md)
+- [v0.3.0 Company profiles · signed Windows prerelease](releases/v0.3.0.md)
 - [Release roadmap through v1.0](releases/README.md)
 - [Shared company account status](specs/002-shared-account-status/spec.md)
 - [Implementation plan](specs/002-shared-account-status/plan.md)

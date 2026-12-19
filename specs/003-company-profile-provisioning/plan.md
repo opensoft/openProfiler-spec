@@ -1,6 +1,6 @@
 # Implementation plan for Company Profile Catalog and Provisioning
 
-**Feature** 003 · [v0.3.0 qualification](../../releases/v0.3.0.md) · [Specification](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/003-company-profile-provisioning/spec.md) · [Task list](tasks.md) · [Design decision](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/openspec/changes/add-company-profile-provisioning/design.md)
+**Feature** 003 · [v0.3.0 release decision](../../releases/v0.3.0.md) · [Specification](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/003-company-profile-provisioning/spec.md) · [Task list](tasks.md) · [Design decision](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/openspec/changes/add-company-profile-provisioning/design.md)
 
 ## First deliverable
 

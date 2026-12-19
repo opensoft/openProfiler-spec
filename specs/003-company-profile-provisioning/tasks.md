@@ -1,8 +1,8 @@
 # Implementation tasks for Company Profile Catalog and Provisioning
 
-[Plan](plan.md) · [Requirements](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/003-company-profile-provisioning/spec.md) · **Implementation verified · Windows candidate in qualification**
+[Plan](plan.md) · [Requirements](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/003-company-profile-provisioning/spec.md) · **T001–T017 complete · Windows prerelease published**
 
-The [v0.3.0 candidate record](../../releases/v0.3.0.md) maps T001–T016
+The [v0.3.0 release record](../../releases/v0.3.0.md) maps T001–T016
 to the implementation, regression tests and evidence. Run paths from the
 openProfiler code leg. A check records implementation and controlled test
 coverage. Only the independent live decision can close T017. No result in
@@ -63,4 +63,11 @@ Requires T015 and all three stories. Use an approved external evidence directory
 
 - [x] T016 [O] Build a receipt verifier with negative tests for missing evidence, mixed revisions and synthetic results. Run the full suite — files: `crates/open-profiler-catalog/src/bin/verify-catalog-evidence.rs`, `crates/open-profiler-catalog/tests/evidence.rs` — verify: `cargo test -p opensoft-open-profiler-catalog --tests`
 
-- [ ] T017 [O] Compare approved live authorized sets and manifest outcomes for two independent companies and record a reversible migration rehearsal. Record only redacted compatibility and decision references — files: `crates/open-profiler-catalog/qualification.md` — verify: `cargo run -p opensoft-open-profiler-catalog --bin verify-catalog-evidence -- --require-live --evidence "$OPENPROFILER_EVIDENCE" --record crates/open-profiler-catalog/qualification.md`
+- [x] T017 [O] Compare approved live authorized sets and manifest outcomes for two independent companies and record a reversible migration rehearsal. Record only redacted compatibility and decision references — files: `crates/open-profiler-catalog/qualification.md` — verify: `cargo run -p opensoft-open-profiler-catalog --bin verify-catalog-evidence -- --require-live --evidence "$OPENPROFILER_EVIDENCE" --record crates/open-profiler-catalog/qualification.md`
+
+**T017 decision · 19 December 2026 UTC.** The independent reviewer accepted both
+live receipts for [code 5793013](https://github.com/opensoft/openProfiler-code/tree/579301327a219e8f071950ce8a8e4f4e3f108fad) and the
+[qualified consumer](https://github.com/opensoft/openBenches/tree/34b7ca3e1f61ecc14722c0919ff55e334d465046).
+The unmodified verifier checked the ordered receipt hashes against the
+reviewer's approval. See the [redacted decision](https://github.com/opensoft/openProfiler-code/blob/f1ee070d3c882b2f51798d0a5a3030d0a2cbf703/crates/open-profiler-catalog/qualification.md) and
+[release record](../../releases/v0.3.0.md#release-decision).

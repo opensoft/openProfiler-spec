@@ -1,6 +1,6 @@
 # Company Profile Catalog and Provisioning
 
-**Feature** `003-company-profile-provisioning` · **Proposed** 2026-12-18 · [v0.3.0 roadmap](../../releases/README.md)
+**Feature** `003-company-profile-provisioning` · **In qualification** · [Windows candidate](../../releases/v0.3.0.md) · Proposed 2026-12-18 · [v0.3.0 roadmap](../../releases/README.md)
 
 [Proposal](../../openspec/changes/add-company-profile-provisioning/proposal.md) · [Design](../../openspec/changes/add-company-profile-provisioning/design.md) · [openBenches #228](https://github.com/opensoft/openBenches/issues/228) · [Quality review](checklists/requirements.md)
 

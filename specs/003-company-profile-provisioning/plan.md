@@ -1,6 +1,6 @@
 # Implementation plan for Company Profile Catalog and Provisioning
 
-**Feature** 003 · **Proposed milestone** v0.3.0 · [Specification](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/003-company-profile-provisioning/spec.md) · [Task list](tasks.md) · [Design decision](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/openspec/changes/add-company-profile-provisioning/design.md)
+**Feature** 003 · [v0.3.0 qualification](../../releases/v0.3.0.md) · [Specification](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/specs/003-company-profile-provisioning/spec.md) · [Task list](tasks.md) · [Design decision](https://github.com/opensoft/openProfiler-spec/blob/e8c9a26edc7e756a03b5a86fe8a1d3cbadb13b4d/openspec/changes/add-company-profile-provisioning/design.md)
 
 ## First deliverable
 
@@ -16,7 +16,7 @@ Start from the 002 company, provider and account reference and the existing issu
 
 ## Implementation structure
 
-Work in the [code leg](https://github.com/opensoft/openProfiler-code). Add `crates/open-profiler-catalog/` as a Rust workspace package named `opensoft-open-profiler-catalog`. Its paths and test targets below are proposed. Use the existing status contract and audit boundaries. Keep production identities, vault references and raw evidence outside the public repositories.
+Work in the [code leg](https://github.com/opensoft/openProfiler-code). Add `crates/open-profiler-catalog/` as a Rust workspace package named `opensoft-open-profiler-catalog`. The [task ledger](tasks.md) records the delivered paths and test targets. Use the existing status contract and audit boundaries. Keep production identities, vault references and raw evidence outside the public repositories.
 
 Expose a transport module in this package and compose it into the hosted service in open-profiler-account-status. Inject the existing authenticated scope and decision provider through an interface so the service depends on the new package in one direction. Keep service and user audiences distinct. Enable the new routes only with explicit company configuration.
 
@@ -27,6 +27,14 @@ Key a source by company and immutable revision. Bind profile IDs to one account,
 ## Interface contract
 
 GET /v1/companies/{company}/profiles returns authorized pages with source revision and scoped cursor. Recheck authority on every page. Treat hidden and absent IDs identically. POST to the profiles/preview endpoint with selected IDs returns a scoped, expiring review reference. The local planner compares the proposed metadata with its own destinations. POST to profiles/apply with that reference and a request ID returns reauthorized metadata only. Recheck locally before atomic writes. Reject stale reviews and changed replays. Reconcile or stop on lost acknowledgement.
+
+## Windows client
+
+The optional desktop client follows the same hosted review protocol as the
+headless client. The enrolled configuration chooses a distinct catalog PKCE
+client and managed roots. Only authorized display fields and outcomes cross
+to the UI. The native client retains the selection and server references.
+Import creates no provider login. Status and launch authority remain separate.
 
 ## Delivery sequence
 

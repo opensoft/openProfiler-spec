@@ -26,9 +26,11 @@ passed on all three engines. The [embedded gateway exercise](../../releases/v0.4
 also verified real completions and broker audit decisions with isolated test
 principals. The [deployed HTTPS test](../../releases/v0.4.0.md#deployed-https-broker-with-qa-keycloak)
 then verified QA Keycloak service accounts, pause and permission enforcement,
-restart and configuration rollback on all three engines. T017 still needs
-independent provider identity evidence, interrupted publication recovery
-across a process restart and three same-build receipts with independent review.
+restart and configuration rollback on all three engines. A later protected run
+interrupted vault publication after Azure accepted the write and reconciled it
+after process restart on all three databases. T017 still needs independent
+provider identity and entitlement evidence, plus three same-build receipts
+with independent review.
 
 T007 first failed on an unexpected successful repeat after an interrupted write.
 T011 detected a deliberately unredacted company field. The final suites pass.

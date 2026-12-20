@@ -24,8 +24,11 @@ suite verifies concurrent redemption, changed permissions, expiration, denial an
 response validation using synthetic data. The [isolated Azure exercise](../../releases/v0.4.0.md#isolated-azure-key-vault)
 passed on all three engines. The [embedded gateway exercise](../../releases/v0.4.0.md#hermes-through-omniroute)
 also verified real completions and broker audit decisions with isolated test
-principals. T017 still requires the protected HTTPS service with a real issuer,
-provider identity confirmation, workload restart, rollback and independent review.
+principals. The [deployed HTTPS test](../../releases/v0.4.0.md#deployed-https-broker-with-qa-keycloak)
+then verified QA Keycloak service accounts, pause and permission enforcement,
+restart and configuration rollback on all three engines. T017 still needs
+independent provider identity evidence, interrupted publication recovery
+across a process restart and three same-build receipts with independent review.
 
 T007 first failed on an unexpected successful repeat after an interrupted write.
 T011 detected a deliberately unredacted company field. The final suites pass.

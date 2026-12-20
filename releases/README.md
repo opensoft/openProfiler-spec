@@ -10,7 +10,9 @@ account management MVP.
 covers scoped gateway execution. The isolated broker used Azure Key Vault
 and completed live Hermes requests through OmniRoute on PostgreSQL, MariaDB
 and MySQL.
-The HTTPS gateway, recovery and independent review remain open.
+The deployed HTTPS tests passed with QA Keycloak, including broker process
+restart and configuration rollback. The release evidence and independent
+review remain open.
 No publication date has been set.
 
 This repository owns scope and acceptance criteria. The [codeXfactory Releases

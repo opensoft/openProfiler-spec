@@ -37,4 +37,4 @@ For API access, an authorized native or hosted enrollment path sends a credentia
 
 ## Delivery boundary
 
-The first desktop slice supplies the directory, Z.ai plan wizard, reviewed browser links and read-only company status check. It does not create a company setup request or ingest a key. The hosted request, credential enrollment and connection publication are subsequent tasks under this feature and 005. The v0.4.0 Z.ai qualification hold remains until evidence for the exact credential and authorized use is independently reviewed.
+The desktop directory, Z.ai plan wizard, reviewed browser links and read-only company status check are implemented. The next slice adds an inert [company setup request](contracts/setup-request-v1.md) for Z.ai Standard API on QA OmniRoute. It does not ingest a key. Independent live evidence review, credential enrollment and connection publication remain subsequent tasks under this feature and 005. The v0.4.0 Z.ai qualification hold remains until evidence for the exact credential and authorized use is independently reviewed.

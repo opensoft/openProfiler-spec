@@ -5,7 +5,7 @@
 - [x] T001 Add a provider directory and Z.ai Standard API versus Coding Plan guidance to the desktop.
 - [x] T002 Open reviewed official provider links in the system browser through a native allowlist.
 - [x] T003 Read the selected provider's current company account status and label hosted credentials separately from local CLI credentials.
-- [ ] T004 Add company-scoped setup requests with authenticated requester and reviewer reads, idempotency and stale revision handling. Keep requests inert and non-secret.
+- [x] T004 Add company-scoped setup requests with authenticated requester and reviewer reads, idempotency and stale revision handling. Keep requests inert and non-secret. The first mode is Z.ai Standard API for QA OmniRoute; PostgreSQL, MariaDB and MySQL contract tests pass.
 - [ ] T005 Add independent provider account, company ownership and plan entitlement review. Record evidence references and reviewer decision without browser session data.
 - [ ] T006 Add a protected native or hosted credential enrollment into the reviewed company vault. Never pass a provider key through the webview or status projection.
 - [ ] T007 Connect approved registrations to 004 vault bindings and 005 connections with separate permissions and exact revision readback.

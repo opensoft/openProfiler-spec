@@ -1,6 +1,6 @@
 # Hosted Credential Broker and Vault Adapters
 
-**Feature** `004-hosted-credential-broker` · **Proposed** 2026-12-18 · [v0.4.0 roadmap](../../releases/README.md)
+**Feature** `004-hosted-credential-broker` · **In qualification** · proposed 2026-12-18 · [v0.4.0 roadmap](../../releases/README.md)
 
 [Proposal](../../openspec/changes/add-hosted-credential-broker/proposal.md) · [Design](../../openspec/changes/add-hosted-credential-broker/design.md) · [openBenches #226](https://github.com/opensoft/openBenches/issues/226) · [Quality review](checklists/requirements.md)
 

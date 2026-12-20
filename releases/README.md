@@ -6,8 +6,14 @@ Engineers can review their authorized catalog and import selected metadata
 while preserving personal logins. [v0.2.0](v0.2.0.md) remains the shared
 account management MVP.
 
-**Next** · [v0.4.0 — Hosted vault access](../specs/004-hosted-credential-broker/spec.md)
-will address credential delivery for permitted profiles. The publication date is open.
+**In qualification** · [v0.4.0 — Hosted vault access](v0.4.0.md)
+covers scoped gateway execution. The isolated broker used Azure Key Vault
+and completed live Hermes requests through OmniRoute on PostgreSQL, MariaDB
+and MySQL.
+The deployed HTTPS tests passed with QA Keycloak, including broker process
+restart and configuration rollback. The release evidence and independent
+review remain open.
+No publication date has been set.
 
 This repository owns scope and acceptance criteria. The [codeXfactory Releases
 register review](https://github.com/codeXfactory/codeXfactory/pull/647) tracks
@@ -19,7 +25,7 @@ A published installer does not establish a production deployment.
 | [v0.1.4](https://github.com/opensoft/openProfiler/releases/tag/v0.1.4) | Windows prerelease published 2026-07-26 UTC | Discover and switch local Claude and Codex profiles. | The assembly release has unsigned preview installers. Retain this version for local rollback. It predates managed status. |
 | [v0.2.0](v0.2.0.md) | [Signed Windows MVP prerelease](https://github.com/opensoft/openProfiler/releases/tag/v0.2.0) published 2026-12-19 UTC | Pause or reactivate once across two desktops, Hermes, Medx and Ledger. | All twelve rows passed for the enrolled paths. See the [release decision](v0.2.0.md#release-decision) and verified artifacts. |
 | [v0.3.0](v0.3.0.md) | [Signed Windows prerelease](https://github.com/opensoft/openProfiler/releases/tag/v0.3.0) published 19 December 2026 UTC | **Company profiles.** Discover the authorized catalog and review a repeatable import. | T017 passed for two companies. See the [review, rollback and installer evidence](v0.3.0.md#release-decision). |
-| [v0.4.0](../specs/004-hosted-credential-broker/spec.md) | Proposed | **Hosted vault access.** Obtain access for an approved profile without a direct company vault login. | Prove scoped Azure Key Vault delivery, denials, protected stores and interrupted publication. Verify broker metadata and conflict handling on PostgreSQL, MariaDB and MySQL. |
+| [v0.4.0](v0.4.0.md) | In qualification | **Hosted vault access.** Obtain access for an approved profile without a direct company vault login. | Prove scoped Azure Key Vault delivery, denials, protected stores and interrupted publication. Verify broker metadata and conflict handling on PostgreSQL, MariaDB and MySQL. |
 | [v0.5.0](../specs/005-api-connection-management/spec.md) | Proposed | **AI connections.** Select a permitted API endpoint and model independently of subscription login. | Qualify OmniRoute and one direct AI API with real completions. Reject cross-environment requests, unauthorized models, disabled routes and paused accounts. |
 | [v0.6.0](../specs/006-credential-lifecycle/spec.md) | Proposed | **Credential lifecycle.** Keep approved credentials current and understand sign-out, conflicts and revocation. | Race two clients and CPC through rotation and failure. Verify one renewal authority, recovery, offboarding and live evidence for each supported mode. |
 | [v0.7.0](../specs/007-headless-openbenches-integration/spec.md) | Proposed integration candidate | **Headless client and SDK.** Use company profiles and connections from openBenches workstations and containers. | Run the 1.8 qualification below on a pinned candidate, including clean install, concurrent profiles, host and recreated-image checks, migration and rollback. |

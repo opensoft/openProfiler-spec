@@ -1,0 +1,13 @@
+# Provider Account Setup Tasks
+
+[Requirements](spec.md) · [Plan](plan.md)
+
+- [x] T001 Add a provider directory and Z.ai Standard API versus Coding Plan guidance to the desktop.
+- [x] T002 Open reviewed official provider links in the system browser through a native allowlist.
+- [x] T003 Read the selected provider's current company account status and label hosted credentials separately from local CLI credentials.
+- [ ] T004 Add company-scoped setup requests with authenticated requester and reviewer reads, idempotency and stale revision handling. Keep requests inert and non-secret.
+- [ ] T005 Add independent provider account, company ownership and plan entitlement review. Record evidence references and reviewer decision without browser session data.
+- [ ] T006 Add a protected native or hosted credential enrollment into the reviewed company vault. Never pass a provider key through the webview or status projection.
+- [ ] T007 Connect approved registrations to 004 vault bindings and 005 connections with separate permissions and exact revision readback.
+- [ ] T008 Show all setup stages and their provenance in the wizard. Verify pause and reactivate across two desktops, Hermes and two factories with a second eligible account.
+- [ ] T009 Qualify Z.ai Standard API with the exact approved account and permitted shared route. Require independent review and complete the release gate before claiming live connection.

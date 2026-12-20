@@ -22,8 +22,10 @@ restart discards all handles.
 Three handoff assertions initially failed with delivery disabled. The completed
 suite verifies concurrent redemption, changed permissions, expiration, denial and
 response validation using synthetic data. The [isolated Azure exercise](../../releases/v0.4.0.md#isolated-azure-key-vault)
-passed on all three engines. T017 still requires end-to-end provider execution,
-broker denial audit, workload restart, rollback and independent review.
+passed on all three engines. The [embedded gateway exercise](../../releases/v0.4.0.md#hermes-through-omniroute)
+also verified real completions and broker audit decisions with isolated test
+principals. T017 still requires the protected HTTPS service with a real issuer,
+provider identity confirmation, workload restart, rollback and independent review.
 
 T007 first failed on an unexpected successful repeat after an interrupted write.
 T011 detected a deliberately unredacted company field. The final suites pass.

@@ -12,6 +12,10 @@ The desktop shows a maintained directory of Z.ai, OpenAI, Anthropic, Google Gemi
 
 **Acceptance.** A crafted webview request cannot open an arbitrary URL. The operator can find Z.ai, open the official sign-in and key pages and return to the wizard. Selecting the Coding Plan never offers it as a shared OmniRoute or factory route.
 
+When OpenAI is selected, the desktop also shows any existing company `codex` subscription profiles from the shared status readback. It labels these as Codex profiles, preserving their registered account references and current decisions. This view does not register a direct OpenAI API account or imply an OmniRoute or factory connection.
+
+**Acceptance.** An assigned Codex subscription such as `max002` appears under OpenAI with its live active or paused status. An unassigned company sees an empty Codex profile result. Neither case offers an API setup request or claims a route is ready.
+
 ### Request a company account
 
 After provider sign-in, an authorized company member selects the company and submits a non-secret setup request with provider, declared account identity, account mode, intended environment and use. A personal setup stays local. The request is pending and cannot produce an active status, credential grant or model call. A publisher or delegated company administrator independently verifies provider identity, plan entitlement and company ownership before registering the account. The approved registration uses a stable company-scoped account reference. Existing `claude` and `codex` local profile identities retain their current meaning; direct provider IDs such as `zai` are distinct.
@@ -34,7 +38,8 @@ For API access, an authorized native or hosted enrollment path sends a credentia
 - **FR-006** Account registration, [004 vault](../004-hosted-credential-broker/spec.md) binding and [005 route](../005-api-connection-management/spec.md) publication SHALL have separate grants and review steps. Each stage reports its own revision and readiness. No stage silently activates another.
 - **FR-007** The desktop SHALL read live company status for a provider account and show pending or unknown states honestly. A local profile path is optional for direct API providers. Pause and reactivate continue to use the shared account-status API.
 - **FR-008** Provider catalog links and plan guidance SHALL be reviewed and refreshable without changing an existing approved account or connection. Unsupported provider modes remain guidance only.
+- **FR-009** The OpenAI provider view SHALL identify existing `codex` subscription profiles separately from OpenAI Platform API accounts, read their current company status, and create no new account, credential or connection from that read.
 
 ## Delivery boundary
 
-The desktop directory, Z.ai plan wizard, reviewed browser links and read-only company status check are implemented. The next slice adds an inert [company setup request](contracts/setup-request-v1.md) for Z.ai Standard API on QA OmniRoute. It does not ingest a key. Independent live evidence review, credential enrollment and connection publication remain subsequent tasks under this feature and 005. The v0.4.0 Z.ai qualification hold remains until evidence for the exact credential and authorized use is independently reviewed.
+The desktop directory, Z.ai plan wizard, reviewed browser links, read-only company status check, existing Codex subscription display and inert [company setup request](contracts/setup-request-v1.md) for Z.ai Standard API on QA OmniRoute are implemented. The request does not ingest a key. Independent provider evidence review, credential enrollment and connection publication remain subsequent tasks under this feature and 005. The v0.4.0 Z.ai qualification hold remains until evidence for the exact credential and authorized use is independently reviewed.

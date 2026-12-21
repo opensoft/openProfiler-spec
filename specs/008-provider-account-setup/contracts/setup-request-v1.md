@@ -7,7 +7,7 @@ member of the selected company's publisher projection. A reviewer must
 additionally match that company's explicitly configured setup reviewer
 principal, be a current member, and be different from the requester.
 
-The first implemented mode is Z.ai Standard API for QA OmniRoute. Other
+The permitted QA modes are Z.ai Standard API for OmniRoute and Codex subscription for desktop. Other
 provider directory entries and Z.ai Coding Plan remain guidance only.
 
 ## Requester
@@ -24,6 +24,13 @@ provider directory entries and Z.ai Coding Plan remain guidance only.
   "intended_use": "omniroute_qa"
 }
 ```
+
+For Codex submit the same fields with `provider=codex`,
+`account_mode=subscription`, `intended_use=desktop` and `environment=qa`.
+The declared identity is the individual ChatGPT login. Requests with a
+workspace identifier, credential field or API routing mode are invalid.
+A request must match the provider, intended use, environment, login and
+company of its independent review before publisher registration.
 
 The declared email is a claim, not proof. It cannot contain a key. No secret
 field exists in the schema. Repeating the same request ID and exact body as
@@ -53,7 +60,7 @@ Approval requires all three opaque evidence references. They identify
 independently checked records held outside the status database; they are not
 URLs, tokens, screenshots or credentials. Rejection may omit references.
 The reviewer must verify the exact provider account, company ownership, and
-Standard API plan before approving. A successful decision is revision 2.
+corresponding plan before approving. A successful decision is revision 2.
 Rejection requires a redacted `reason_code`: `identity_unverified`,
 `ownership_unverified`, `plan_unverified` or `other`. Approval omits it.
 Repeating the exact decision with the same review ID is idempotent. A changed

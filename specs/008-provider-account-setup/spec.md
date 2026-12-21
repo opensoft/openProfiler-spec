@@ -16,6 +16,26 @@ When OpenAI is selected, the desktop also shows any existing company `codex` sub
 
 **Acceptance.** An assigned Codex subscription such as `max002` appears under OpenAI with its live active or paused status. An unassigned company sees an empty Codex profile result. Neither case offers an API setup request or claims a route is ready.
 
+### Enroll a Codex subscription
+
+After checking the current company under OpenAI, a member explicitly submits
+a work profile email for QA desktop review. Cancel or switch company without
+sending a request. The native client binds submission and refresh to the
+displayed company and sign-in generation. A separate reviewer must verify
+that exact login, ownership and subscription. See the [request contract](contracts/setup-request-v1.md).
+
+A trusted publisher can also reconcile an explicit set of existing tenant
+accounts from the company OpenAI catalog. A registry label alone gives no
+authority. Check each matching profile through its own Codex CLI home and
+the live plan, with no model turn. Keep the existing desktop session running.
+A missing, conflicting or unverifiable profile remains unenrolled.
+
+**Acceptance.** Two people in one workspace keep separate company references.
+The first authorized status read for each new registration returns Unknown
+without a revision. Existing decisions and assignments survive registration,
+retry and renewal. No setup operation authorizes a workload, installs a local
+credential, enables Undo, or chooses an initial status.
+
 ### Request a company account
 
 After provider sign-in, an authorized company member selects the company and submits a non-secret setup request with provider, declared account identity, account mode, intended environment and use. A personal setup stays local. The request is pending and cannot produce an active status, credential grant or model call. A publisher or delegated company administrator independently verifies provider identity, plan entitlement and company ownership before registering the account. The approved registration uses a stable company-scoped account reference. Existing `claude` and `codex` local profile identities retain their current meaning; direct provider IDs such as `zai` are distinct.
@@ -40,6 +60,8 @@ For API access, an authorized native or hosted enrollment path sends a credentia
 - **FR-008** Provider catalog links and plan guidance SHALL be reviewed and refreshable without changing an existing approved account or connection. Unsupported provider modes remain guidance only.
 - **FR-009** The OpenAI provider view SHALL identify existing `codex` subscription profiles separately from OpenAI Platform API accounts, read their current company status, and create no new account, credential or connection from that read.
 
+- **FR-010** The publisher SHALL use the tenant account ID for each new Codex subscription. Never merge seats by workspace, email or profile alias. Resolve prior bindings before publishing. A new enrollment adds no permission or account decision.
+
 ## Delivery boundary
 
-The desktop directory, Z.ai plan wizard, reviewed browser links, read-only company status check, existing Codex subscription display and inert [company setup request](contracts/setup-request-v1.md) for Z.ai Standard API on QA OmniRoute are implemented. The request does not ingest a key. Independent provider evidence review, credential enrollment and connection publication remain subsequent tasks under this feature and 005. The v0.4.0 Z.ai qualification hold remains until evidence for the exact credential and authorized use is independently reviewed.
+The desktop directory, Z.ai plan wizard, reviewed browser links, read-only company status check, Codex subscription display, publisher verification and inert [company setup request](contracts/setup-request-v1.md) for QA Codex desktop subscriptions and Z.ai Standard API on QA OmniRoute are implemented. The request does not ingest a key. Independent provider evidence review, credential enrollment and connection publication remain subsequent tasks under this feature and 005. The v0.4.0 Z.ai qualification hold remains until evidence for the exact credential and authorized use is independently reviewed.

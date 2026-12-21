@@ -12,3 +12,4 @@
 - [ ] T008 Show all setup stages and their provenance in the wizard. Verify pause and reactivate across two desktops, Hermes and two factories with a second eligible account.
 - [ ] T009 Qualify Z.ai Standard API with the exact approved account and permitted shared route. Require independent review and complete the release gate before claiming live connection.
 - [x] T010 Show existing `codex` subscription profiles under OpenAI with live company status and explicit separation from Platform API connections. Keep the Z.ai request path unchanged.
+- [x] T011 Add Codex desktop enrollment requests, independent review, live per-profile subscription verification and company publisher registration with no grants or initial decision. Exercise request isolation and Unknown status on PostgreSQL, MariaDB and MySQL.

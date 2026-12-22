@@ -7,8 +7,8 @@ member of the selected company's publisher projection. A reviewer must
 additionally match that company's explicitly configured setup reviewer
 principal, be a current member, and be different from the requester.
 
-The permitted QA modes are Z.ai Standard API for OmniRoute and Codex subscription for desktop. Other
-provider directory entries and Z.ai Coding Plan remain guidance only.
+For QA desktop subscriptions, use `codex` or `claude` with mode `subscription` and use `desktop`.
+For QA Standard API accounts use `zai`, `openai`, `anthropic`, `google`, `xai`, `deepseek`, `mistral`, `qwen`, `kimi` or `cohere` with mode `standard_api` and use `omniroute_qa`. These are review options. A request gives no assurance of a working route. Z.ai Coding Plan stays guidance only. See [registration](registration-v1.md) for the next step.
 
 ## Requester
 

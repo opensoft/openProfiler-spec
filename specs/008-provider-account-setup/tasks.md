@@ -13,3 +13,8 @@
 - [ ] T009 Qualify Z.ai Standard API with the exact approved account and permitted shared route. Require independent review and complete the release gate before claiming live connection.
 - [x] T010 Show existing `codex` subscription profiles under OpenAI with live company status and explicit separation from Platform API connections. Keep the Z.ai request path unchanged.
 - [x] T011 Add Codex desktop enrollment requests, independent review, live per-profile subscription verification and company publisher registration with no grants or initial decision. Exercise request isolation and Unknown status on PostgreSQL, MariaDB and MySQL.
+
+- [x] T012 Add a primary Add account action with company sign-in recovery, isolated Codex and Claude verification, and separate console sign-in for the ten API providers.
+- [x] T013 Resume requester-owned tickets and add explicit, independently verified registration proposals, publisher publication, scoped human assignments and the 009 workload request workflow.
+- [x] T014 Exercise review, registration, retries, visibility and access controls on isolated PostgreSQL, MariaDB and MySQL.
+- [ ] T015 Qualify the signed Windows desktop against the matching hosted QA build with attended provider sign-ins, independent reviewer and publisher decisions, and a live workload request. Verify cleanup and the uninterrupted existing desktop session.

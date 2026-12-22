@@ -14,7 +14,13 @@ The desktop shows a maintained directory of Z.ai, OpenAI, Anthropic, Google Gemi
 
 When OpenAI is selected, the desktop also shows any existing company `codex` subscription profiles from the shared status readback. It labels these as Codex profiles, preserving their registered account references and current decisions. This view does not register a direct OpenAI API account or imply an OmniRoute or factory connection.
 
-**Acceptance.** An assigned Codex subscription such as `max002` appears under OpenAI with its live active or paused status. An unassigned company sees an empty Codex profile result. Neither case offers an API setup request or claims a route is ready.
+**Acceptance.** An assigned Codex subscription such as `max002` appears under OpenAI with its live active or paused status. An unassigned company sees an empty Codex profile result. The subscription readback keeps its own identity. OpenAI API enrollment begins from its separate Add account card.
+
+### Add a company account
+
+The primary **Add account** action is available from the desktop header, even when a company session expires. The user chooses the configured company and signs in. Offer separate Codex and Claude subscription cards before the API provider directory. Use the provider's CLI in an isolated temporary home to check a subscription login and reported plan. Never select, switch, launch a model turn in or sign out of an existing profile. Reject mismatched logins. API console sign-in stays in the system browser and supplies no proof to the desktop.
+
+After an independent reviewer verifies identity, company ownership and plan, the requester proposes a label and explicit user assignments. Only the publisher can bind the tenant reference and authorize those exact assignments. Show the difference between review pending, reviewed, waiting for publisher, registered and visible. An authorized manager can request temporary workload access through [009](../009-company-access/spec.md). A later user can resume only their own requests under the selected company. See the [registration contract](contracts/registration-v1.md).
 
 ### Enroll a Codex subscription
 
@@ -60,8 +66,8 @@ For API access, an authorized native or hosted enrollment path sends a credentia
 - **FR-008** Provider catalog links and plan guidance SHALL be reviewed and refreshable without changing an existing approved account or connection. Unsupported provider modes remain guidance only.
 - **FR-009** The OpenAI provider view SHALL identify existing `codex` subscription profiles separately from OpenAI Platform API accounts, read their current company status, and create no new account, credential or connection from that read.
 
-- **FR-010** The publisher SHALL use the tenant account ID for each new Codex subscription. Never merge seats by workspace, email or profile alias. Resolve prior bindings before publishing. A new enrollment adds no permission or account decision.
+- **FR-010** The publisher SHALL use the tenant account ID for each new Codex subscription. Never merge seats by workspace, email or profile alias. Resolve prior bindings before publishing. A setup request adds no permission or account decision. A publisher may separately approve explicit user assignments when registering a new account. Management and workload delegation require separate authority.
 
 ## Delivery boundary
 
-The desktop directory, Z.ai plan wizard, reviewed browser links, read-only company status check, Codex subscription display, publisher verification and inert [company setup request](contracts/setup-request-v1.md) for QA Codex desktop subscriptions and Z.ai Standard API on QA OmniRoute are implemented. The request does not ingest a key. Independent provider evidence review, credential enrollment and connection publication remain subsequent tasks under this feature and 005. The v0.4.0 Z.ai qualification hold remains until evidence for the exact credential and authorized use is independently reviewed.
+The Add account implementation targets QA and extends the original [setup request](contracts/setup-request-v1.md). It covers temporary subscription verification, official API console sign-in, independent company review records, publisher registration, and scoped assignments. Live provider evidence, durable credential enrollment and connection publication require separate qualification under this feature and 005. The v0.4.0 Z.ai qualification hold remains until evidence for the exact credential and authorized use is independently reviewed.

@@ -1,0 +1,34 @@
+# Separate facts, intent and use
+
+## Context
+
+Feature 002 answers "may this account be used?" and feature 009 answers "who has access?". Neither says whether the account can actually work, who it is meant for, or who is using it now.
+
+## Goals / Non-Goals
+
+Model the real state of a subscription account and make every use traceable to a person. Scope and exclusions follow [feature 011](../../../specs/011-account-facts-assignment/spec.md).
+
+## Decisions
+
+**Keep four things apart.** Facts are observed. Status is an operator's decision. Assignment is intent. Checkout is current use. Readiness is computed and never stored as an editable value.
+
+**Key the checkout to the account, not the profile.** Feature 003 allows many profiles for one account. A lock on the profile would let two nodes renew the same login.
+
+**Require a wallet for agents, but keep a separate agent ID.** The wallet proves which agent is acting. openWallet forbids using its identifier as the subject, and an agent may replace its wallet. The wallet record names no accountable human, so the assignment does.
+
+**Allow many nodes per agent.** One wallet can declare several keys, one for each node. Provider logins are different: a renewal on one node can invalidate copies on others. An agent working on two nodes at once therefore needs two accounts, unless 006 approves independent sign-in on each device.
+
+**Leave administrators out of pools and patterns.** A name pattern that matches ordinary accounts can also match accounts that manage provider membership.
+
+## Alternatives considered
+
+- *One status field with more values.* Rejected because combinations such as "member, no seat, valid login" would multiply.
+- *Wallet ID as the agent ID.* Rejected because it breaks the openWallet rule and loses history when a wallet is replaced.
+- *Require wallets immediately.* Rejected because it could stop existing workloads.
+
+## Risks / Trade-offs
+
+- Provider facts entered by hand become stale. Show their age and source, and stop treating old ones as current.
+- A checkout does not control an unmodified provider client. A user can still copy a login file. Report this limit and do not claim enforcement for each turn.
+- An expired checkout does not prove that a disconnected node stopped. Require a login check before reuse.
+- Contact details add privacy risk. Phone numbers are optional and never leave the private store.

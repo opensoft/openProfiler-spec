@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Separate account facts
-The service SHALL record membership, seat, provider role and per-node login state separately, each with its source and observation time, and SHALL keep unknown values visible.
+The service SHALL record account type, membership, seat, plan, provider role and per-node login state separately, each with its source and observation time, and SHALL keep unknown values visible.
 
 #### Scenario: A member without a seat
 - **WHEN** an account belongs to the provider workspace but has no seat
@@ -11,12 +11,31 @@ The service SHALL record membership, seat, provider role and per-node login stat
 - **WHEN** a node has a login file that contains no usable credential
 - **THEN** the node reports the login as missing
 
+### Requirement: Seats and individual plans
+A workspace account SHALL have a seat and an individual account SHALL have a plan. The service SHALL map provider labels only through the feature's tables, SHALL keep the provider's label, and SHALL treat an unlisted label as unknown.
+
+#### Scenario: An individual plan changes
+- **WHEN** an individual account moves from one plan to another
+- **THEN** the plan fact changes and the account reference, profile name, assignment and grants stay the same
+
+#### Scenario: An unlisted seat label
+- **WHEN** a provider reports a seat label that is not in the table
+- **THEN** the seat is unknown, the label is shown and the account is not ready
+
+#### Scenario: A login gives only part of the plan name
+- **WHEN** a login does not show which of several plans the account has
+- **THEN** the service does not infer the plan from that login
+
 ### Requirement: Computed readiness
 The service SHALL compute readiness from current facts and the account status, SHALL return every blocking reason, and SHALL NOT accept a manually entered readiness value.
 
 #### Scenario: Login for another account
 - **WHEN** a provider accepts a login whose identity differs from the registered account
 - **THEN** the account is not ready and the reason is an account mismatch
+
+#### Scenario: Individual account
+- **WHEN** an individual account has a known plan that includes the profile's product and every other check passes
+- **THEN** the account is ready without a workspace membership or seat
 
 #### Scenario: Identity cannot be read
 - **WHEN** a login carries no readable account identity
@@ -34,7 +53,7 @@ An agent assignment SHALL name the agent ID, an openWallet ID whose holder is th
 - **THEN** the service lists the gap and leaves its current grants unchanged
 
 ### Requirement: Scoped pools
-A pool SHALL name its teams or the whole company and a responsible person. Sharing SHALL stay off until it is approved for that provider and login type. Accounts with an administrator, owner or unknown provider role SHALL be excluded.
+A pool SHALL name its teams or the whole company and a responsible person. Sharing SHALL stay off until it is approved for that provider, account type and login type. Accounts with an administrator, owner or unknown provider role SHALL be excluded.
 
 #### Scenario: Administrator account matches a pattern
 - **WHEN** a pool pattern matches an account with an administrator role

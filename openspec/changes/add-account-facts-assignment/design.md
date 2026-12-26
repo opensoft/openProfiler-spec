@@ -12,6 +12,10 @@ Model the real state of a subscription account and make every use traceable to a
 
 **Keep four things apart.** Facts are observed. Status is an operator's decision. Assignment is intent. Checkout is current use. Readiness is computed and never stored as an editable value.
 
+**Separate account type from plan.** An individual account has no workspace seat, so its plan takes that place in readiness. A plan can change at any renewal, so it is a dated fact and never part of a name.
+
+**Treat an unmapped label as unknown.** Calling it `other` could make an account ready without anyone knowing what the label allows. `other` is only for labels that have been reviewed and listed.
+
 **Key the checkout to the account, not the profile.** Feature 003 allows many profiles for one account. A lock on the profile would let two nodes renew the same login.
 
 **Require a wallet for agents, but keep a separate agent ID.** The wallet proves which agent is acting. openWallet forbids using its identifier as the subject, and an agent may replace its wallet. The wallet record names no accountable human, so the assignment does.

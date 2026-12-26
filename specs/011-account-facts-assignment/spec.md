@@ -4,7 +4,7 @@
 
 [Proposal](../../openspec/changes/add-account-facts-assignment/proposal.md) · [Design](../../openspec/changes/add-account-facts-assignment/design.md) · [Quality review](checklists/requirements.md)
 
-An operator can see what is really true about each Codex or Claude company account: whether it is a member of the provider workspace, which seat it has, whether a working login exists and who answers for it. People and agents can be assigned accounts or draw from a shared pool, and every use traces back to a named person.
+An operator can see what is really true about each Codex or Claude company account: whether it belongs to a provider workspace or is an individual account, which seat or plan it has, whether a working login exists and who answers for it. People and agents can be assigned accounts or draw from a shared pool, and every use traces back to a named person.
 
 This feature adds facts, assignment and checkout. It does not replace [002 account status](../002-shared-account-status/spec.md), [006 credential renewal](../006-credential-lifecycle/spec.md), [008 account registration](../008-provider-account-setup/spec.md) or [009 access grants](../009-company-access/spec.md).
 
@@ -15,6 +15,10 @@ This feature adds facts, assignment and checkout. It does not replace [002 accou
 An operator opens an account that has a local login file. The file is empty, so the account shows "Login missing" on that node. A second account is a member with no seat. A third has a working login that belongs to a different account. None is shown as ready, and each names the reason and when it was last checked.
 
 **Independent test.** Create fixtures for an empty login file, a rejected login, a login for the wrong account, a login for the wrong workspace, no seat, a stale check and a fact never checked. Confirm that each gives a different reason and that none is reported as ready.
+
+An operator also opens an individual account. It shows its plan in place of a workspace seat. When the plan changes from Max to Ultra, the account and profile names stay the same.
+
+**Independent test.** Create fixtures for an individual account with a known plan, an unknown plan and a plan that does not include the profile's product. Only the first can be ready. Change its plan and confirm that its account reference, profile name and assignment do not change.
 
 ### Story 2 — Assign an agent (P1)
 
@@ -39,11 +43,13 @@ An account manager records the phone number used for provider verification. Othe
 | Field | Values | Notes |
 | --- | --- | --- |
 | Account | [002](../002-shared-account-status/spec.md) company, provider and account reference | Stable. Several profiles may refer to it. |
+| Account type | `workspace`, `individual`, `unknown` | Whether access comes from a company workspace or a personal subscription. |
 | Email | Address used to sign in | Restricted. Never used as the identifier. |
 | Phone | Number used for provider verification | Optional and more tightly restricted. See FR-009. |
-| Membership | `member`, `not_member`, `unknown` | Whether the account belongs to the company's provider workspace. |
-| Seat | `none`, `standard`, `premium`, `other`, `unknown` | Keep the provider's own label beside it. |
-| Provider role | `member`, `admin`, `owner`, `unknown` | Role inside the provider workspace. |
+| Membership | `member`, `not_member`, `not_applicable`, `unknown` | Whether the account belongs to the company's provider workspace. |
+| Seat | `none`, `standard`, `premium`, `other`, `not_applicable`, `unknown` | See [Seats and plans](#seats-and-plans). |
+| Plan | A plan name, `not_applicable`, `unknown` | Individual accounts only. See [Seats and plans](#seats-and-plans). |
+| Provider role | `member`, `admin`, `owner`, `not_applicable`, `unknown` | Role inside the provider workspace. |
 | Assignment | See below | Who the account is meant for. |
 | Status | [002](../002-shared-account-status/spec.md) `active`, `paused`, `unknown` | The operator's on or off decision. Not a fact. |
 
@@ -58,6 +64,28 @@ Each node reports its own login state:
 | Workspace match | `match`, `mismatch`, `unknown` |
 | Vault copy | `none`, `current`, `outdated`, `unknown` |
 
+## Seats and plans
+
+A `workspace` account has a membership, seat and role, and its plan is `not_applicable`. An `individual` account has a plan, and its membership, seat and role are `not_applicable`. Always keep the provider's own label beside the value. A label missing from these tables is `unknown` until it is added.
+
+| Workspace seat label | Seat |
+| --- | --- |
+| Claude Team: Standard | `standard` |
+| Claude Team: Premium | `premium` |
+| Claude Team: No seat assigned | `none` |
+| ChatGPT Business: Standard | `standard` |
+| ChatGPT Business: Premium | `premium` |
+| ChatGPT Business: legacy Codex seat | `other` |
+
+| Individual plan label | Plan |
+| --- | --- |
+| Claude: Free, Pro, Max, Ultra | `free`, `pro`, `max`, `ultra` |
+| ChatGPT: Pro 100, Pro 200 | `pro-100`, `pro-200` |
+
+A provider may report less detail than the plan name. A login that says only "Pro" does not show which ChatGPT Pro plan it has, so that plan needs another source or stays `unknown`.
+
+Name an individual profile for its account type and number, such as `ind-001`, shown as "Ind-001" under "Individual". Never put the plan in the name.
+
 ## Assignment
 
 | Assigned to | Required |
@@ -71,20 +99,21 @@ An assignment also has a start time and an optional end time. An agent or person
 
 ## Functional requirements
 
-- **FR-001** Record membership, seat, provider role, login state, assignment and status separately. Changing one SHALL NOT change another. An unknown value SHALL stay visible as unknown.
-- **FR-002** Every membership, seat, role and login fact SHALL carry its source, the time it was observed and who or what observed it. Sources are `provider_admin`, `live_check`, `saved_metadata` and `operator_statement`. When sources disagree, show the conflict and require a new check. An older observation SHALL NOT replace a newer one.
+- **FR-001** Record account type, membership, seat, plan, provider role, login state, assignment and status separately. Changing one SHALL NOT change another. An unknown value SHALL stay visible as unknown.
+- **FR-002** Every account type, membership, seat, plan, role and login fact SHALL carry its source, the time it was observed and who or what observed it. Sources are `provider_admin`, `live_check`, `saved_metadata` and `operator_statement`. When sources disagree, show the conflict and require a new check. An older observation SHALL NOT replace a newer one.
 - **FR-003** A file on disk proves only that the file exists. A login is `valid` only after the provider accepts it, and `match` only after the provider's identity matches the registered account and workspace. A login with no readable identity is `unknown`, not a match. Never group accounts as the same because identity is missing.
-- **FR-004** Compute readiness and never let anyone type it in. An account is ready on a node only when its status is `active`, membership is `member`, the seat is known and is not `none`, the login is `valid` with account and workspace matching, and no required check is stale. Otherwise return every reason. Readiness SHALL NOT change the 002 status, and [002 admission](../002-shared-account-status/contracts/account-status-v1.md) still decides whether new work may start.
+- **FR-004** Compute readiness and never let anyone type it in. An account is ready on a node only when its status is `active`, its account type is known, the login is `valid` with account and workspace matching, and no required check is stale. A workspace account also needs membership `member` and a seat that is known and is not `none`. An individual account also needs a known plan that includes the product its profile uses. For an individual account, the workspace to match is its own personal one. Otherwise return every reason. Readiness SHALL NOT change the 002 status, and [002 admission](../002-shared-account-status/contracts/account-status-v1.md) still decides whether new work may start.
 - **FR-005** Assignment records intent and gives no access by itself. Use still requires a current [009](../009-company-access/spec.md) grant and 002 admission. Show an assignment without a matching grant, and a grant without a matching assignment, as differences to resolve.
 - **FR-006** An agent assignment SHALL name the agent ID, an openWallet ID and a responsible person. The agent ID SHALL equal the wallet record's `holder_id`, and the holder class SHALL be `agent`. The wallet ID is evidence of authority and SHALL NOT be used as the agent's identity. A missing, revoked or mismatched wallet blocks new assignment and checkout.
 - **FR-007** An agent checkout SHALL prove possession of a current key declared by its wallet. Record the wallet ID and key ID used. An agent on several nodes should use a separate key on each, so that one node can be retired alone. Never store private keys.
-- **FR-008** Pools SHALL have a scope and a responsible person. Check team membership at each checkout. Sharing is off by default and needs a recorded decision for that provider and login type under [006](../006-credential-lifecycle/spec.md). An account with an `admin`, `owner` or `unknown` provider role SHALL NOT join a pool or match a name pattern. It needs an explicit assignment.
+- **FR-008** Pools SHALL have a scope and a responsible person. Check team membership at each checkout. Sharing is off by default and needs a recorded decision for that provider, account type and login type under [006](../006-credential-lifecycle/spec.md). An account with an `admin`, `owner` or `unknown` provider role SHALL NOT join a pool or match a name pattern. It needs an explicit assignment.
 - **FR-009** Store email and phone only in the company's private account store. Only account managers may read a phone number, and each read is audited. Others see only whether one is on record. Neither value may appear in public repositories, catalogs, logs, history or generated reports. Phone numbers SHALL NOT be copied to nodes. An expected email may be delivered to a node only for an authorized profile.
 - **FR-010** Before managed use, take a checkout for the account that names the user (a person or an agent), the node, the profile, the start time and the expiry. Allow only one node to hold an account at a time, even through different profiles. Several sessions on that node may share the checkout. Allow more than one node only where 006 has approved independent sign-in on each device.
 - **FR-011** Renew a checkout while it is in use. Release it on completion or expiry. The holder, the responsible person or an account manager may end it. If a node cannot confirm that it stopped, show `release unconfirmed` and require a new login check before the next checkout. Expiry SHALL NOT claim that the login was revoked.
 - **FR-012** Revoking a wallet, ending an assignment, or losing team membership or the responsible person blocks new checkouts at once. Flag current ones for the responsible person or, if there is none, an account manager. Report separately whether the provider login itself was signed out.
 - **FR-013** Keep node login reports and checkouts in the service, not in Git. A node may report only on itself and SHALL send no credential, token fingerprint or raw provider response. Every company sets its own staleness limits.
 - **FR-014** Introduce the wallet requirement in two steps: `report` and `enforce`. In `report`, list existing agents and workloads that lack a wallet or responsible person, and let their current grants continue. Each company switches to `enforce` explicitly. New agent assignments require a wallet in both steps.
+- **FR-015** Map seat and plan labels only through the tables above. A plan or seat change SHALL NOT change an account reference, profile name, assignment or grant. Changing account type SHALL require new checks of every fact that depends on it.
 
 ## Success criteria
 
@@ -93,29 +122,30 @@ An assignment also has a start time and an optional end time. An agent or person
 - **SC-003** Every checkout resolves to a named person: the user, or the person responsible for the agent. Agent checkouts also identify the wallet key.
 - **SC-004** Zero phone numbers appear outside the private account store and authorized reads.
 - **SC-005** Turning on `report` changes no existing grant or running work. Turning on `enforce` blocks every agent on the reported list that still has a gap, and no others.
+- **SC-006** Every label in the seat and plan tables maps to its listed value, and every other label maps to `unknown`. Zero plan changes alter an account reference or profile name.
 
 ## Example
 
 Every value below is invented.
 
-| Account | Member | Seat | Login on `node-a` | Assigned to | Ready on `node-a` |
+| Account | Member | Seat or plan | Login on `node-a` | Assigned to | Ready on `node-a` |
 | --- | --- | --- | --- | --- | --- |
 | `codex/example-01` | member | premium | valid, match | Agent `agent:example-reviewer`, wallet `wal-example-0001`, responsible: Person A | Yes |
 | `codex/example-02` | member | standard | valid, **mismatch** | Person B | No: login is for another account |
 | `claude/example-03` | member | **none** | present, not tested | Pool: Example Team, responsible: Person A | No: no seat; login not tested |
 | `claude/example-04` | member | standard | **missing** | Not assigned | No: login missing |
+| `claude/example-ind-01` | not applicable | plan: ultra | valid, match | Person A | Yes |
 
 ## Dependencies and scope
 
 - 002 owns status and admission. 006 owns renewal, vault generations and the sharing decision for each login type. 008 owns registration. 009 owns access grants.
 - openWallet owns wallet records, keys and revocation. Its [core rules](https://github.com/opensoft/openWallet-spec/blob/main/openspec/specs/openxwallet/spec.md) say that a wallet identifier never becomes a subject identifier.
 - openBenches displays readiness and calls checkout. It keeps no separate copy of these rules.
-- Out of scope: buying or changing seats, reading a provider's admin site automatically, choosing accounts automatically, storing credentials, and migrating any company's existing records.
+- Out of scope: buying or changing seats, reading a provider's admin site automatically, choosing accounts automatically, storing credentials, renaming existing profiles, and migrating any company's existing records.
 - This feature does not decide whether a provider's terms allow an account to be shared.
 
 ## Open questions
 
-1. How do each provider's seat labels map to `standard` and `premium`? Keep unmapped labels as `other`.
-2. How old may each kind of check be before it is stale?
-3. Which wallet verifier will the service use, and what happens when it is unavailable? Until this is decided, refuse agent checkouts.
-4. When does each existing workload move from `report` to `enforce`?
+1. How old may each kind of check be before it is stale?
+2. Which wallet verifier will the service use, and what happens when it is unavailable? Until this is decided, refuse agent checkouts.
+3. When does each existing workload move from `report` to `enforce`?

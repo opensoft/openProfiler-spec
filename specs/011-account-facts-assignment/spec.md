@@ -86,6 +86,17 @@ A provider may report less detail than the plan name. A login that says only "Pr
 
 Name an individual profile for its account type and number, such as `ind-001`, shown as "Ind-001" under "Individual". Never put the plan in the name.
 
+## How long a check lasts
+
+| What is checked | Default limit | When it runs out |
+| --- | --- | --- |
+| Account type, membership, seat, plan and provider role | 30 days | Blocks new checkouts |
+| Login validity, account match and workspace match | 24 hours | Blocks new checkouts |
+| Vault copy | 7 days | Warning only |
+| Status, access grant, pool team membership and agent wallet | None. Check at every checkout. | Not applicable |
+
+A limit runs from the time the fact was observed. Warn 7 days before a 30-day check runs out. These are defaults, and a company may set its own.
+
 ## Assignment
 
 | Assigned to | Required |
@@ -111,9 +122,11 @@ An assignment also has a start time and an optional end time. An agent or person
 - **FR-010** Before managed use, take a checkout for the account that names the user (a person or an agent), the node, the profile, the start time and the expiry. Allow only one node to hold an account at a time, even through different profiles. Several sessions on that node may share the checkout. Allow more than one node only where 006 has approved independent sign-in on each device.
 - **FR-011** Renew a checkout while it is in use. Release it on completion or expiry. The holder, the responsible person or an account manager may end it. If a node cannot confirm that it stopped, show `release unconfirmed` and require a new login check before the next checkout. Expiry SHALL NOT claim that the login was revoked.
 - **FR-012** Revoking a wallet, ending an assignment, or losing team membership or the responsible person blocks new checkouts at once. Flag current ones for the responsible person or, if there is none, an account manager. Report separately whether the provider login itself was signed out.
-- **FR-013** Keep node login reports and checkouts in the service, not in Git. A node may report only on itself and SHALL send no credential, token fingerprint or raw provider response. Every company sets its own staleness limits.
+- **FR-013** Keep node login reports and checkouts in the service, not in Git. A node may report only on itself and SHALL send no credential, token fingerprint or raw provider response.
 - **FR-014** Introduce the wallet requirement in two steps: `report` and `enforce`. In `report`, list existing agents and workloads that lack a wallet or responsible person, and let their current grants continue. An agent or workload on that list may keep taking checkouts without a wallet, wallet key or responsible person. Each such checkout records the agent or workload ID and the missing items, and still meets every other rule. The list is fixed when `report` begins, so later agents never join it. The exception covers missing items only: a revoked or mismatched wallet still blocks checkout. It ends for an agent once its gaps are closed, and for everyone when the company switches to `enforce`, which each company does explicitly. New agent assignments require a wallet and responsible person in both steps.
 - **FR-015** Map seat and plan labels only through the tables above. A plan or seat change SHALL NOT change an account reference, profile name, assignment or grant. Changing account type SHALL require new checks of every fact that depends on it.
+- **FR-016** Apply the limits in [How long a check lasts](#how-long-a-check-lasts). A company may change them, and each change records the actor, time, and old and new values. A check that runs out SHALL block new checkouts only. Current work may finish and renew its checkout.
+- **FR-017** Successful provider use that confirms the account and workspace counts as a login check. A rejected login or a changed login file ends that node's login check at once. A reported change to a seat, plan, role, membership or account type ends the earlier check of that fact. One review of a provider's member list may update every account shown on it, with the same source, time and reviewer.
 
 ## Success criteria
 
@@ -123,6 +136,7 @@ An assignment also has a start time and an optional end time. An agent or person
 - **SC-004** Zero phone numbers appear outside the private account store and authorized reads.
 - **SC-005** Turning on `report` changes no existing grant or running work, and every listed agent can still take its next checkout. Turning on `enforce` blocks every agent on the reported list that still has a gap, and no others.
 - **SC-006** Every label in the seat and plan tables maps to its listed value, and every other label maps to `unknown`. Zero plan changes alter an account reference or profile name.
+- **SC-007** With default limits, a 30-day fact and a 24-hour login check each pass just before the limit and block a new checkout just after it. Zero current checkouts end because a check ran out.
 
 ## Example
 
@@ -146,6 +160,5 @@ Every value below is invented.
 
 ## Open questions
 
-1. How old may each kind of check be before it is stale?
-2. Which wallet verifier will the service use, and what happens when it is unavailable? Until this is decided, refuse agent checkouts except those allowed by FR-014.
-3. When does each existing workload move from `report` to `enforce`?
+1. Which wallet verifier will the service use, and what happens when it is unavailable? Until this is decided, refuse agent checkouts except those allowed by FR-014.
+2. When does each existing workload move from `report` to `enforce`?

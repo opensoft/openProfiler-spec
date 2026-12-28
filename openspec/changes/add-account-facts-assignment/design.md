@@ -16,6 +16,8 @@ Model the real state of a subscription account and make every use traceable to a
 
 **Treat an unmapped label as unknown.** Calling it `other` could make an account ready without anyone knowing what the label allows. `other` is only for labels that have been reviewed and listed.
 
+**Match each limit to how fast the fact changes.** Seats and roles change rarely and are checked by hand, so 30 days keeps the work reasonable. Logins can fail at any time and a node can test them, so they last 24 hours. Permission to use an account is never cached between checkouts.
+
 **Key the checkout to the account, not the profile.** Feature 003 allows many profiles for one account. A lock on the profile would let two nodes renew the same login.
 
 **Require a wallet for agents, but keep a separate agent ID.** The wallet proves which agent is acting. openWallet forbids using its identifier as the subject, and an agent may replace its wallet. The wallet record names no accountable human, so the assignment does.
@@ -35,6 +37,7 @@ Model the real state of a subscription account and make every use traceable to a
 ## Risks / Trade-offs
 
 - Provider facts entered by hand become stale. Show their age and source, and stop treating old ones as current.
+- A removed seat or new administrator role can go unnoticed for up to 30 days. A company that needs faster notice can set a shorter limit.
 - A checkout does not control an unmodified provider client. A user can still copy a login file. Report this limit and do not claim enforcement for each turn.
 - An expired checkout does not prove that a disconnected node stopped. Require a login check before reuse.
 - Contact details add privacy risk. Phone numbers are optional and never leave the private store.

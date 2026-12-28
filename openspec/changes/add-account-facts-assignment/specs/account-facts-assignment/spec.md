@@ -41,6 +41,21 @@ The service SHALL compute readiness from current facts and the account status, S
 - **WHEN** a login carries no readable account identity
 - **THEN** its account match is unknown and it is not grouped with any other account
 
+### Requirement: Limits on the age of checks
+By default, account type, membership, seat, plan and provider role checks SHALL last 30 days, and login checks SHALL last 24 hours. A company MAY change these limits, and every change SHALL be recorded. An expired check SHALL block new checkouts and SHALL NOT end current ones.
+
+#### Scenario: A seat check runs out during work
+- **WHEN** a seat check passes its limit while a node holds the account
+- **THEN** that work may finish and renew its checkout, and the next new checkout is refused until the seat is checked again
+
+#### Scenario: Recent use confirms a login
+- **WHEN** a provider accepted the login within the limit and confirmed its account and workspace
+- **THEN** no separate login test is needed
+
+#### Scenario: A login file changes
+- **WHEN** a node's login file changes after its last check
+- **THEN** that check no longer counts and the login must be checked again
+
 ### Requirement: Accountable agent assignment
 An agent assignment SHALL name the agent ID, an openWallet ID whose holder is that agent, and a responsible person. The wallet ID SHALL NOT serve as the agent ID.
 

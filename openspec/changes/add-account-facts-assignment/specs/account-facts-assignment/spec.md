@@ -50,7 +50,19 @@ An agent assignment SHALL name the agent ID, an openWallet ID whose holder is th
 
 #### Scenario: Existing workload during changeover
 - **WHEN** the company is in the report step and an existing workload has no wallet
-- **THEN** the service lists the gap and leaves its current grants unchanged
+- **THEN** the service lists the gap, leaves its current grants unchanged and still allows its checkouts, recording what is missing
+
+#### Scenario: Agent added after the report step begins
+- **WHEN** an agent that is not on the original list requests a checkout without a wallet
+- **THEN** the service refuses the checkout
+
+#### Scenario: Revoked wallet during changeover
+- **WHEN** a listed agent has a wallet that is revoked or belongs to another agent
+- **THEN** the service refuses the checkout
+
+#### Scenario: Company enforces wallets
+- **WHEN** the company switches to the enforce step and a listed agent still has a gap
+- **THEN** the service refuses its next checkout
 
 ### Requirement: Scoped pools
 A pool SHALL name its teams or the whole company and a responsible person. Sharing SHALL stay off until it is approved for that provider, account type and login type. Accounts with an administrator, owner or unknown provider role SHALL be excluded.

@@ -20,6 +20,8 @@ Model the real state of a subscription account and make every use traceable to a
 
 **Require a wallet for agents, but keep a separate agent ID.** The wallet proves which agent is acting. openWallet forbids using its identifier as the subject, and an agent may replace its wallet. The wallet record names no accountable human, so the assignment does.
 
+**Let listed agents keep working during changeover.** The list is fixed when `report` begins and covers missing items only. Without this exception, the checkout rule would block existing agents before a company chose to enforce it.
+
 **Allow many nodes per agent.** One wallet can declare several keys, one for each node. Provider logins are different: a renewal on one node can invalidate copies on others. An agent working on two nodes at once therefore needs two accounts, unless 006 approves independent sign-in on each device.
 
 **Leave administrators out of pools and patterns.** A name pattern that matches ordinary accounts can also match accounts that manage provider membership.

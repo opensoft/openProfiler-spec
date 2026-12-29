@@ -94,6 +94,17 @@ The service SHALL check an agent's wallet at every checkout and renewal, using a
 - **WHEN** no accepted verifier release is in use
 - **THEN** only listed agents may take agent checkouts, and the company cannot switch to the enforce step
 
+### Requirement: Target date for enforcing wallets
+The service SHALL show a target date 30 days after the first accepted openWallet verifier release. Only an authorized person SHALL switch a company to the enforce step, after seeing which agents would be blocked.
+
+#### Scenario: Target date passes
+- **WHEN** the target date passes and nobody has made the switch
+- **THEN** the company stays in the report step and the switch is shown as overdue
+
+#### Scenario: A person makes the switch
+- **WHEN** an authorized person switches to the enforce step
+- **THEN** the service records that person, the time and the agents that still had gaps
+
 ### Requirement: Wallet check outage
 When a wallet check cannot be completed, the service SHALL refuse new agent checkouts that need it. A current checkout MAY renew, but SHALL NOT last more than one hour past its last successful wallet check.
 

@@ -28,6 +28,8 @@ Model the real state of a subscription account and make every use traceable to a
 
 **Let listed agents keep working during changeover.** The list is fixed when `report` begins and covers missing items only. Without this exception, the checkout rule would block existing agents before a company chose to enforce it.
 
+**Set a target date, but let a person switch.** A date stops the exception from lasting unnoticed. An automatic switch could block working agents with nobody watching.
+
 **Allow many nodes per agent.** One wallet can declare several keys, one for each node. Provider logins are different: a renewal on one node can invalidate copies on others. An agent working on two nodes at once therefore needs two accounts, unless 006 approves independent sign-in on each device.
 
 **Leave administrators out of pools and patterns.** A name pattern that matches ordinary accounts can also match accounts that manage provider membership.
@@ -42,6 +44,7 @@ Model the real state of a subscription account and make every use traceable to a
 
 - Provider facts entered by hand become stale. Show their age and source, and stop treating old ones as current.
 - A removed seat or new administrator role can go unnoticed for up to 30 days. A company that needs faster notice can set a shorter limit.
+- The switch to `enforce` can slip past its target. Show it as overdue until someone acts.
 - During a wallet outage, a revoked wallet can go unnoticed on current work for up to one hour after its last successful check.
 - A checkout does not control an unmodified provider client. A user can still copy a login file. Report this limit and do not claim enforcement for each turn.
 - An expired checkout does not prove that a disconnected node stopped. Require a login check before reuse.

@@ -134,6 +134,7 @@ An assignment also has a start time and an optional end time. An agent or person
 - **FR-017** Successful provider use that confirms the account and workspace counts as a login check. A rejected login or a changed login file ends that node's login check at once. A reported change to a seat, plan, role, membership or account type ends the earlier check of that fact. One review of a provider's member list may update every account shown on it, with the same source, time and reviewer.
 - **FR-018** Check wallets with an accepted release of openWallet's verifier, run by the service, and a wallet registry the company trusts. Never trust a key or wallet record supplied by the agent, and do not write a separate version of openWallet's rules. For each check, the service issues a one-time challenge tied to that agent, node and checkout request. The check passes only if the signature is valid, the wallet and key are current and not revoked, and the holder is that agent. Passing proves possession of the key and gives no access. Until an accepted release is in use, count wallet proof as a missing item under FR-014, refuse all other agent checkouts, and do not allow `enforce`.
 - **FR-019** When a wallet check cannot be completed, refuse new agent checkouts and never reuse an earlier result for one. A current checkout may still renew, but its expiry SHALL NOT be later than one hour after its last successful wallet check. Failed attempts and renewals during the outage do not restart the hour. Report `wallet check unavailable` separately from `wallet refused`. A refused wallet stops renewal at once, with no extra hour. Checkouts by people, and FR-014 checkouts for agents with no wallet, are not affected.
+- **FR-020** The target date for `enforce` is 30 days after openWallet publishes the first accepted verifier release. Show the date, the days left and every listed agent that still has a gap. The date SHALL NOT switch anything by itself. An authorized person makes the switch after seeing which agents it would block, and the service records who switched, when, and that list. If the date passes, stay in `report` and show the switch as overdue.
 
 ## Success criteria
 
@@ -145,6 +146,7 @@ An assignment also has a start time and an optional end time. An agent or person
 - **SC-006** Every label in the seat and plan tables maps to its listed value, and every other label maps to `unknown`. Zero plan changes alter an account reference or profile name.
 - **SC-007** With default limits, a 30-day fact and a 24-hour login check each pass just before the limit and block a new checkout just after it. Zero current checkouts end because a check ran out.
 - **SC-008** With the wallet check down, zero new agent checkouts that need it succeed, and zero current ones last more than one hour past their last successful wallet check. A replayed challenge, a key supplied by the agent and a revoked wallet are each refused.
+- **SC-009** Passing the target date changes no checkout result. Every switch to `enforce` has a named person and a record of the agents it would block.
 
 ## Example
 
@@ -168,4 +170,4 @@ Every value below is invented.
 
 ## Open questions
 
-1. When does each existing workload move from `report` to `enforce`?
+None.

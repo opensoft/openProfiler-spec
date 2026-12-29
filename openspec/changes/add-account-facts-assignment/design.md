@@ -22,6 +22,10 @@ Model the real state of a subscription account and make every use traceable to a
 
 **Require a wallet for agents, but keep a separate agent ID.** The wallet proves which agent is acting. openWallet forbids using its identifier as the subject, and an agent may replace its wallet. The wallet record names no accountable human, so the assignment does.
 
+**Use openWallet's verifier.** A second version of its rules could drift and accept a wallet that openWallet would refuse. The verifier has no accepted release yet, so wallet-based checkouts wait for one.
+
+**Allow one hour during a wallet outage.** A short outage should not stop work in progress. New checkouts have no recent check of their own, so they wait.
+
 **Let listed agents keep working during changeover.** The list is fixed when `report` begins and covers missing items only. Without this exception, the checkout rule would block existing agents before a company chose to enforce it.
 
 **Allow many nodes per agent.** One wallet can declare several keys, one for each node. Provider logins are different: a renewal on one node can invalidate copies on others. An agent working on two nodes at once therefore needs two accounts, unless 006 approves independent sign-in on each device.
@@ -38,6 +42,7 @@ Model the real state of a subscription account and make every use traceable to a
 
 - Provider facts entered by hand become stale. Show their age and source, and stop treating old ones as current.
 - A removed seat or new administrator role can go unnoticed for up to 30 days. A company that needs faster notice can set a shorter limit.
+- During a wallet outage, a revoked wallet can go unnoticed on current work for up to one hour after its last successful check.
 - A checkout does not control an unmodified provider client. A user can still copy a login file. Report this limit and do not claim enforcement for each turn.
 - An expired checkout does not prove that a disconnected node stopped. Require a login check before reuse.
 - Contact details add privacy risk. Phone numbers are optional and never leave the private store.

@@ -79,6 +79,36 @@ An agent assignment SHALL name the agent ID, an openWallet ID whose holder is th
 - **WHEN** the company switches to the enforce step and a listed agent still has a gap
 - **THEN** the service refuses its next checkout
 
+### Requirement: Wallet verification
+The service SHALL check an agent's wallet at every checkout and renewal, using an accepted release of openWallet's verifier, a one-time challenge and a registry the company trusts. The listed-agent exception still applies to missing items. A passing check SHALL NOT give access by itself.
+
+#### Scenario: Agent supplies its own key
+- **WHEN** an agent signs the challenge with a key that is not in the trusted registry
+- **THEN** the service refuses the checkout
+
+#### Scenario: Challenge is used twice
+- **WHEN** a signed challenge is presented a second time
+- **THEN** the service refuses it
+
+#### Scenario: No accepted verifier release
+- **WHEN** no accepted verifier release is in use
+- **THEN** only listed agents may take agent checkouts, and the company cannot switch to the enforce step
+
+### Requirement: Wallet check outage
+When a wallet check cannot be completed, the service SHALL refuse new agent checkouts that need it. A current checkout MAY renew, but SHALL NOT last more than one hour past its last successful wallet check.
+
+#### Scenario: New checkout during an outage
+- **WHEN** an agent that passed a check minutes ago requests a new checkout during an outage
+- **THEN** the service refuses it and reports that the wallet check is unavailable
+
+#### Scenario: Current work during an outage
+- **WHEN** a working agent renews 40 minutes after its last successful wallet check
+- **THEN** the renewal succeeds and expires no later than 20 minutes from then
+
+#### Scenario: Wallet refused at renewal
+- **WHEN** the wallet check completes and reports a revoked wallet
+- **THEN** the service refuses the renewal, even within the hour
+
 ### Requirement: Scoped pools
 A pool SHALL name its teams or the whole company and a responsible person. Sharing SHALL stay off until it is approved for that provider, account type and login type. Accounts with an administrator, owner or unknown provider role SHALL be excluded.
 

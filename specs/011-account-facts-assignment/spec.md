@@ -26,6 +26,10 @@ An operator assigns an account to an agent. The agent has an openWallet record a
 
 **Independent test.** Try to assign an agent with no wallet, a revoked wallet, no responsible person and a wallet that belongs to a different agent. In `report`, confirm that a listed agent without a wallet can take a checkout, and that an unlisted agent or one with a revoked wallet cannot. In `enforce`, confirm that all three are refused. Then start two checkouts of one account from two nodes at the same moment, using two different profiles for that account. Exactly one succeeds.
 
+The wallet check goes down while the agent is working. The agent can keep renewing for up to one hour after its last successful wallet check. A new agent checkout is refused with "Wallet check unavailable".
+
+**Independent test.** Stop the wallet check during a checkout. Confirm that new agent checkouts are refused, that the current one never lasts beyond the hour, and that a person's checkout is unaffected. Restore the check with the wallet revoked and confirm that the next renewal is refused with a different reason.
+
 ### Story 3 — Use a shared pool (P2)
 
 A team owns a pool of three accounts. A team member and an agent each check one out. The operator sees who holds each account, on which node and since when. Someone outside the team is refused. An account with an administrator role never appears in the pool.
@@ -93,7 +97,8 @@ Name an individual profile for its account type and number, such as `ind-001`, s
 | Account type, membership, seat, plan and provider role | 30 days | Blocks new checkouts |
 | Login validity, account match and workspace match | 24 hours | Blocks new checkouts |
 | Vault copy | 7 days | Warning only |
-| Status, access grant, pool team membership and agent wallet | None. Check at every checkout. | Not applicable |
+| Status, access grant and pool team membership | None. Check at every checkout. | Not applicable |
+| Agent wallet | None. Check at every checkout and renewal. | See FR-019 for outages |
 
 A limit runs from the time the fact was observed. Warn 7 days before a 30-day check runs out. These are defaults, and a company may set its own.
 
@@ -116,17 +121,19 @@ An assignment also has a start time and an optional end time. An agent or person
 - **FR-004** Compute readiness and never let anyone type it in. An account is ready on a node only when its status is `active`, its account type is known, the login is `valid` with account and workspace matching, and no required check is stale. A workspace account also needs membership `member` and a seat that is known and is not `none`. An individual account also needs a known plan that includes the product its profile uses. For an individual account, the workspace to match is its own personal one. Otherwise return every reason. Readiness SHALL NOT change the 002 status, and [002 admission](../002-shared-account-status/contracts/account-status-v1.md) still decides whether new work may start.
 - **FR-005** Assignment records intent and gives no access by itself. Use still requires a current [009](../009-company-access/spec.md) grant and 002 admission. Show an assignment without a matching grant, and a grant without a matching assignment, as differences to resolve.
 - **FR-006** An agent assignment SHALL name the agent ID, an openWallet ID and a responsible person. The agent ID SHALL equal the wallet record's `holder_id`, and the holder class SHALL be `agent`. The wallet ID is evidence of authority and SHALL NOT be used as the agent's identity. A missing, revoked or mismatched wallet blocks new assignment and checkout, except for a missing wallet under the FR-014 exception.
-- **FR-007** An agent checkout SHALL prove possession of a current key declared by its wallet, except under the FR-014 exception. Record the wallet ID and key ID used. An agent on several nodes should use a separate key on each, so that one node can be retired alone. Never store private keys.
+- **FR-007** An agent checkout SHALL prove possession of a current key declared by its wallet, except under the FR-014 exception. Record the wallet ID and key ID used. An agent on several nodes should use a separate key on each, so that one node can be retired alone. Never store private keys. FR-018 defines the check.
 - **FR-008** Pools SHALL have a scope and a responsible person. Check team membership at each checkout. Sharing is off by default and needs a recorded decision for that provider, account type and login type under [006](../006-credential-lifecycle/spec.md). An account with an `admin`, `owner` or `unknown` provider role SHALL NOT join a pool or match a name pattern. It needs an explicit assignment.
 - **FR-009** Store email and phone only in the company's private account store. Only account managers may read a phone number, and each read is audited. Others see only whether one is on record. Neither value may appear in public repositories, catalogs, logs, history or generated reports. Phone numbers SHALL NOT be copied to nodes. An expected email may be delivered to a node only for an authorized profile.
 - **FR-010** Before managed use, take a checkout for the account that names the user (a person or an agent), the node, the profile, the start time and the expiry. Allow only one node to hold an account at a time, even through different profiles. Several sessions on that node may share the checkout. Allow more than one node only where 006 has approved independent sign-in on each device.
 - **FR-011** Renew a checkout while it is in use. Release it on completion or expiry. The holder, the responsible person or an account manager may end it. If a node cannot confirm that it stopped, show `release unconfirmed` and require a new login check before the next checkout. Expiry SHALL NOT claim that the login was revoked.
-- **FR-012** Revoking a wallet, ending an assignment, or losing team membership or the responsible person blocks new checkouts at once. Flag current ones for the responsible person or, if there is none, an account manager. Report separately whether the provider login itself was signed out.
+- **FR-012** Revoking a wallet, ending an assignment, or losing team membership or the responsible person blocks new checkouts at once. Flag current ones for the responsible person or, if there is none, an account manager. A revoked wallet also stops renewal. Report separately whether the provider login itself was signed out.
 - **FR-013** Keep node login reports and checkouts in the service, not in Git. A node may report only on itself and SHALL send no credential, token fingerprint or raw provider response.
 - **FR-014** Introduce the wallet requirement in two steps: `report` and `enforce`. In `report`, list existing agents and workloads that lack a wallet or responsible person, and let their current grants continue. An agent or workload on that list may keep taking checkouts without a wallet, wallet key or responsible person. Each such checkout records the agent or workload ID and the missing items, and still meets every other rule. The list is fixed when `report` begins, so later agents never join it. The exception covers missing items only: a revoked or mismatched wallet still blocks checkout. It ends for an agent once its gaps are closed, and for everyone when the company switches to `enforce`, which each company does explicitly. New agent assignments require a wallet and responsible person in both steps.
 - **FR-015** Map seat and plan labels only through the tables above. A plan or seat change SHALL NOT change an account reference, profile name, assignment or grant. Changing account type SHALL require new checks of every fact that depends on it.
 - **FR-016** Apply the limits in [How long a check lasts](#how-long-a-check-lasts). A company may change them, and each change records the actor, time, and old and new values. A check that runs out SHALL block new checkouts only. Current work may finish and renew its checkout.
 - **FR-017** Successful provider use that confirms the account and workspace counts as a login check. A rejected login or a changed login file ends that node's login check at once. A reported change to a seat, plan, role, membership or account type ends the earlier check of that fact. One review of a provider's member list may update every account shown on it, with the same source, time and reviewer.
+- **FR-018** Check wallets with an accepted release of openWallet's verifier, run by the service, and a wallet registry the company trusts. Never trust a key or wallet record supplied by the agent, and do not write a separate version of openWallet's rules. For each check, the service issues a one-time challenge tied to that agent, node and checkout request. The check passes only if the signature is valid, the wallet and key are current and not revoked, and the holder is that agent. Passing proves possession of the key and gives no access. Until an accepted release is in use, count wallet proof as a missing item under FR-014, refuse all other agent checkouts, and do not allow `enforce`.
+- **FR-019** When a wallet check cannot be completed, refuse new agent checkouts and never reuse an earlier result for one. A current checkout may still renew, but its expiry SHALL NOT be later than one hour after its last successful wallet check. Failed attempts and renewals during the outage do not restart the hour. Report `wallet check unavailable` separately from `wallet refused`. A refused wallet stops renewal at once, with no extra hour. Checkouts by people, and FR-014 checkouts for agents with no wallet, are not affected.
 
 ## Success criteria
 
@@ -137,6 +144,7 @@ An assignment also has a start time and an optional end time. An agent or person
 - **SC-005** Turning on `report` changes no existing grant or running work, and every listed agent can still take its next checkout. Turning on `enforce` blocks every agent on the reported list that still has a gap, and no others.
 - **SC-006** Every label in the seat and plan tables maps to its listed value, and every other label maps to `unknown`. Zero plan changes alter an account reference or profile name.
 - **SC-007** With default limits, a 30-day fact and a 24-hour login check each pass just before the limit and block a new checkout just after it. Zero current checkouts end because a check ran out.
+- **SC-008** With the wallet check down, zero new agent checkouts that need it succeed, and zero current ones last more than one hour past their last successful wallet check. A replayed challenge, a key supplied by the agent and a revoked wallet are each refused.
 
 ## Example
 
@@ -153,12 +161,11 @@ Every value below is invented.
 ## Dependencies and scope
 
 - 002 owns status and admission. 006 owns renewal, vault generations and the sharing decision for each login type. 008 owns registration. 009 owns access grants.
-- openWallet owns wallet records, keys and revocation. Its [core rules](https://github.com/opensoft/openWallet-spec/blob/main/openspec/specs/openxwallet/spec.md) say that a wallet identifier never becomes a subject identifier.
+- openWallet owns wallet records, keys, revocation and the verifier. Agent checkouts that need a wallet depend on its first accepted verifier release. Its [core rules](https://github.com/opensoft/openWallet-spec/blob/main/openspec/specs/openxwallet/spec.md) say that a wallet identifier never becomes a subject identifier.
 - openBenches displays readiness and calls checkout. It keeps no separate copy of these rules.
 - Out of scope: buying or changing seats, reading a provider's admin site automatically, choosing accounts automatically, storing credentials, renaming existing profiles, and migrating any company's existing records.
 - This feature does not decide whether a provider's terms allow an account to be shared.
 
 ## Open questions
 
-1. Which wallet verifier will the service use, and what happens when it is unavailable? Until this is decided, refuse agent checkouts except those allowed by FR-014.
-2. When does each existing workload move from `report` to `enforce`?
+1. When does each existing workload move from `report` to `enforce`?

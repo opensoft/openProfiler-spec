@@ -38,6 +38,8 @@ Model the real state of a subscription account and make every use traceable to a
 
 **Let a renewal refresh the login check.** Feature 006 changes the login file at every renewal. Ending the check each time would block accounts that had just been proven to work.
 
+**Let the account manager's choice be the approval.** Adding an account to a pool already shows that its manager agrees, so a second approver would only add a step. Other users can offer an account but cannot commit it, because it belongs to the company.
+
 **Leave administrators out of pools and patterns.** A name pattern that matches ordinary accounts can also match accounts that manage provider membership.
 
 ## Alternatives considered
@@ -50,6 +52,7 @@ Model the real state of a subscription account and make every use traceable to a
 
 - Provider facts entered by hand become stale. Show their age and source, and stop treating old ones as current.
 - A removed seat or new administrator role can go unnoticed for up to 30 days. A company that needs faster notice can set a shorter limit.
+- Two managers may read the same provider's terms differently. A company can block sharing for that provider.
 - A changed agent can keep using an account until its current work ends, and an unreported change goes unnoticed.
 - The switch to `enforce` can slip past its target. Show it as overdue until someone acts.
 - During a wallet outage, a revoked wallet can go unnoticed on current work for up to one hour after its last successful check.

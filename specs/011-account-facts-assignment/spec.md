@@ -34,7 +34,7 @@ The wallet check goes down while the agent is working. The agent can keep renewi
 
 A team owns a pool of three accounts. A team member and an agent each check one out. The operator sees who holds each account, on which node and since when. Someone outside the team is refused. An account with an administrator role never appears in the pool.
 
-**Independent test.** Repeat with a pool open to the whole company, a member who leaves the team during a checkout, a node that disappears while holding an account, and a provider mode that is not approved for sharing.
+**Independent test.** Repeat with a pool open to the whole company, a member who leaves the team during a checkout, a node that disappears while holding an account, and a provider the company has blocked from sharing. Have a user who does not manage an account offer it, and confirm that it joins only after its manager agrees. Then have the manager withdraw it during a checkout.
 
 ### Story 4 — Protect contact details (P2)
 
@@ -131,7 +131,7 @@ An assignment also has a start time and an optional end time. An agent or person
 - **FR-005** Assignment records intent and gives no access by itself. Use still requires a current [009](../009-company-access/spec.md) grant and 002 admission. Show an assignment without a matching grant, and a grant without a matching assignment, as differences to resolve.
 - **FR-006** An agent assignment SHALL name the agent ID, an openWallet ID and a responsible person. The agent ID SHALL equal the wallet record's `holder_id`, and the holder class SHALL be `agent`. A workload that requests a checkout as an agent SHALL have a current trusted link to that agent ID. Otherwise refuse it. A workload listed under FR-014 that has no agent ID yet uses its own 009 identity, and the missing agent ID is recorded. The wallet ID SHALL NOT be used as the agent's identity. A missing, suspended, revoked or mismatched wallet blocks new assignment and checkout, except for a missing wallet under the FR-014 exception.
 - **FR-007** An agent checkout SHALL prove possession of a current key declared by its wallet, except under the FR-014 exception. Record the wallet ID and key ID used. An agent on several nodes should use a separate key on each, so that one node can be retired alone. Never store private keys. FR-018 defines the check.
-- **FR-008** Pools SHALL have a scope and a responsible person. Check team membership at each checkout. Sharing is off by default and needs a recorded decision for that provider, account type and login type under [006](../006-credential-lifecycle/spec.md). An account with an `admin`, `owner` or `unknown` provider role SHALL NOT join a pool or match a name pattern. It needs an explicit assignment.
+- **FR-008** Pools SHALL have a scope and a responsible person. Check team membership at each checkout. An account joins a pool only when its account manager adds it, and no second approval is needed. Another user of the account may offer it, but the manager must agree first. Before adding it, remind the manager to check the provider's terms. Record who offered it, who added it and when. The manager may withdraw it at any time: new checkouts from the pool stop, and current work may finish and renew. A company may block sharing for a provider. That stops new pool checkouts in the same way. [006](../006-credential-lifecycle/spec.md) still decides how a login may be used across devices. An account with an `admin`, `owner` or `unknown` provider role SHALL NOT join a pool or match a name pattern. It needs an explicit assignment.
 - **FR-009** Store phone numbers only in the company's private account store. Only account managers may read one, and each read is audited. Others see only whether one is on record. A sign-in email may also be kept in the company's private [003](../003-company-profile-provisioning/spec.md) catalog as the expected identity, and in an [008](../008-provider-account-setup/spec.md) setup request, under their access rules. Neither value may appear in public repositories, logs, history or generated reports, and a phone number SHALL NOT appear in any catalog or setup request. Phone numbers SHALL NOT be copied to nodes. An expected email may be delivered to a node only for an authorized profile.
 - **FR-010** Before managed use, take a checkout for the account that names the user (a person or an agent), the node, the profile, the start time and the expiry. Allow only one node to hold an account at a time, even through different profiles. Several sessions on that node may share the checkout. Allow more than one node only where [006](../006-credential-lifecycle/spec.md) has approved concurrent use for that provider and login type, and only within that approval. Each node then has its own checkout. Renewal by 006's maintenance worker is not account use and needs no checkout. A checkout does not replace 002 admission for each operation.
 - **FR-011** Renew a checkout while it is in use. Release it on completion or expiry. The holder, the responsible person or an account manager may end it. If a node cannot confirm that it stopped, show `release unconfirmed` and require a new login check before the next checkout. Expiry SHALL NOT claim that the login was revoked.
@@ -160,6 +160,7 @@ An assignment also has a start time and an optional end time. An agent or person
 - **SC-010** A host and its bench share one checkout, and a second computer is refused. A workload that claims an agent ID it is not linked to is refused.
 - **SC-011** A completed renewal that still matches the account leaves the login check current. Any other change to the login file ends it.
 - **SC-012** After a reported agent change, zero new checkouts succeed until the new version is confirmed, and zero current checkouts end because of the change.
+- **SC-013** Zero accounts join a pool without their manager's recorded action. After a withdrawal or a company block, zero new pool checkouts of that account succeed, and zero current ones end because of it.
 
 ## Example
 
@@ -181,7 +182,7 @@ Every value below is invented.
 - openBenches displays readiness and calls checkout. It keeps no separate copy of these rules.
 - Out of scope: buying or changing seats, reading a provider's admin site automatically, choosing accounts automatically, storing credentials, renaming existing profiles, and migrating any company's existing records.
 - A wallet check does not detect a changed model, prompt or tool. The service can act only on changes reported to it, and shows when an agent's composition was last reported.
-- This feature does not decide whether a provider's terms allow an account to be shared.
+- This feature does not decide whether a provider's terms allow an account to be shared. The account manager who adds it must check.
 
 ## Open questions
 

@@ -140,7 +140,15 @@ When an agent's composition is reported as changed, the service SHALL refuse its
 - **THEN** the earlier confirmation does not cover it
 
 ### Requirement: Scoped pools
-A pool SHALL name its teams or the whole company and a responsible person. Sharing SHALL stay off until it is approved for that provider, account type and login type. Accounts with an administrator, owner or unknown provider role SHALL be excluded.
+A pool SHALL name its teams or the whole company and a responsible person. An account SHALL join a pool only when its account manager adds it, after a reminder to check the provider's terms. No second approval is needed. A company MAY block sharing for a provider. Accounts with an administrator, owner or unknown provider role SHALL be excluded.
+
+#### Scenario: A user offers an account
+- **WHEN** someone who uses but does not manage an account offers it to a pool
+- **THEN** it joins only after its account manager agrees
+
+#### Scenario: A manager withdraws an account
+- **WHEN** the manager withdraws an account that is checked out from the pool
+- **THEN** current work may finish and renew, and new checkouts from the pool are refused
 
 #### Scenario: Administrator account matches a pattern
 - **WHEN** a pool pattern matches an account with an administrator role

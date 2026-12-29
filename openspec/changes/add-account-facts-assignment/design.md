@@ -26,6 +26,8 @@ Model the real state of a subscription account and make every use traceable to a
 
 **Allow one hour during a wallet outage.** A short outage should not stop work in progress. New checkouts have no recent check of their own, so they wait. This is a deliberate exception to openWallet's rule of checking revocation at use, limited to work that already passed a check.
 
+**Confirm a changed agent before new work.** openWallet treats a changed agent as a different one and ends its openWallet grants at once. Account access comes from feature 009, so this feature needs its own rule. Stopping current work at every prompt update would cost more than it protects.
+
 **Let listed agents keep working during changeover.** The list is fixed when `report` begins and covers missing items only. Without this exception, the checkout rule would block existing agents before a company chose to enforce it.
 
 **Set a target date, but let a person switch.** A date stops the exception from lasting unnoticed. An automatic switch could block working agents with nobody watching.
@@ -48,6 +50,7 @@ Model the real state of a subscription account and make every use traceable to a
 
 - Provider facts entered by hand become stale. Show their age and source, and stop treating old ones as current.
 - A removed seat or new administrator role can go unnoticed for up to 30 days. A company that needs faster notice can set a shorter limit.
+- A changed agent can keep using an account until its current work ends, and an unreported change goes unnoticed.
 - The switch to `enforce` can slip past its target. Show it as overdue until someone acts.
 - During a wallet outage, a revoked wallet can go unnoticed on current work for up to one hour after its last successful check.
 - A checkout does not control an unmodified provider client. A user can still copy a login file. Report this limit and do not claim enforcement for each turn.

@@ -144,6 +144,7 @@ An assignment also has a start time and an optional end time. An agent or person
 - **FR-018** Check wallets with an accepted release of openWallet's verifier, run by the service, and a wallet registry the company trusts. Never trust a key or wallet record supplied by the agent, and do not write a separate version of openWallet's rules. For each check, the service issues a one-time challenge tied to that agent, node and checkout request. The check passes only if the signature is valid, the wallet and key are current and neither suspended nor revoked, and the holder is that agent. Passing proves possession of the key and gives no access. Until an accepted release is in use, count wallet proof as a missing item under FR-014, refuse all other agent checkouts, and do not allow `enforce`.
 - **FR-019** When a wallet check cannot be completed, refuse new agent checkouts and never reuse an earlier result for one. A current checkout may still renew, but its expiry SHALL NOT be later than one hour after its last successful wallet check. Failed attempts and renewals during the outage do not restart the hour. Report `wallet check unavailable` separately from `wallet refused`. A refused wallet stops renewal at once, with no extra hour. This allowance is a deliberate, limited exception to openWallet's rule that revocation is checked at use. It covers only work that already passed a check. Checkouts by people, and FR-014 checkouts for agents with no wallet, are not affected.
 - **FR-020** The target date for `enforce` is 30 days after openWallet publishes the first accepted verifier release. Show the date, the days left and every listed agent that still has a gap. The date SHALL NOT switch anything by itself. An enforcement administrator makes the switch after seeing which agents it would block, and the service records who switched, when, and that list. If the date passes, stay in `report` and show the switch as overdue.
+- **FR-021** When an agent's declared model, prompt, tools or other openWallet composition part is reported as changed, refuse its new checkouts with `agent change not confirmed`. Current work may finish and renew its checkout if every other rule still passes. The responsible person confirms the exact new version; if there is none, an account manager does. An agent cannot confirm itself, and another change needs another confirmation. Accept reports only from the company's trusted publisher or openWallet. Record who confirmed, when, and the old and new composition hashes, but never the prompt or other contents. Confirming restores no openWallet grant and changes no 009 grant. This applies in both `report` and `enforce`.
 
 ## Success criteria
 
@@ -158,6 +159,7 @@ An assignment also has a start time and an optional end time. An agent or person
 - **SC-009** Passing the target date changes no checkout result. Every switch to `enforce` has a named person and a record of the agents it would block.
 - **SC-010** A host and its bench share one checkout, and a second computer is refused. A workload that claims an agent ID it is not linked to is refused.
 - **SC-011** A completed renewal that still matches the account leaves the login check current. Any other change to the login file ends it.
+- **SC-012** After a reported agent change, zero new checkouts succeed until the new version is confirmed, and zero current checkouts end because of the change.
 
 ## Example
 
@@ -178,6 +180,7 @@ Every value below is invented.
 - [005](../005-api-connection-management/spec.md) owns API connections. API accounts have no seat, plan or checkout under this feature.
 - openBenches displays readiness and calls checkout. It keeps no separate copy of these rules.
 - Out of scope: buying or changing seats, reading a provider's admin site automatically, choosing accounts automatically, storing credentials, renaming existing profiles, and migrating any company's existing records.
+- A wallet check does not detect a changed model, prompt or tool. The service can act only on changes reported to it, and shows when an agent's composition was last reported.
 - This feature does not decide whether a provider's terms allow an account to be shared.
 
 ## Open questions

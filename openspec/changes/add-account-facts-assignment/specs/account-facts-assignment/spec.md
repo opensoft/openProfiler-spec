@@ -128,6 +128,17 @@ When a wallet check cannot be completed, the service SHALL refuse new agent chec
 - **WHEN** the wallet check completes and reports a suspended or revoked wallet
 - **THEN** the service refuses the renewal, even within the hour
 
+### Requirement: Changed agents
+When an agent's composition is reported as changed, the service SHALL refuse its new checkouts until the responsible person, or an account manager if there is none, confirms the new version. An agent SHALL NOT confirm itself.
+
+#### Scenario: Agent changes during work
+- **WHEN** a trusted source reports a changed prompt while the agent holds an account
+- **THEN** the current work may finish and renew, and the agent's next new checkout is refused until the change is confirmed
+
+#### Scenario: Agent changes again
+- **WHEN** another change is reported after a confirmation
+- **THEN** the earlier confirmation does not cover it
+
 ### Requirement: Scoped pools
 A pool SHALL name its teams or the whole company and a responsible person. Sharing SHALL stay off until it is approved for that provider, account type and login type. Accounts with an administrator, owner or unknown provider role SHALL be excluded.
 

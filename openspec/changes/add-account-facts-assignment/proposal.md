@@ -9,8 +9,8 @@ One "active" label hides several different facts. An account can be a workspace 
 - Distinguish workspace accounts, which have seats, from individual accounts, which have plans.
 - Record membership, seat, plan, role and per-node login state as separate, dated facts, and compute readiness from them.
 - Assign accounts to a person, an agent or a pool. Agents need an openWallet ID and a responsible person.
-- Check an account out to one node at a time and record who is using it.
-- Keep sign-in email and phone in the company's private account store with restricted access.
+- Check an account out to one node at a time, unless feature 006 approves concurrent use, and record who is using it.
+- Keep phone numbers in the company's private account store, and sign-in emails only in private company records.
 
 ## Capabilities
 

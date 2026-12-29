@@ -24,13 +24,17 @@ Model the real state of a subscription account and make every use traceable to a
 
 **Use openWallet's verifier.** A second version of its rules could drift and accept a wallet that openWallet would refuse. The verifier has no accepted release yet, so wallet-based checkouts wait for one.
 
-**Allow one hour during a wallet outage.** A short outage should not stop work in progress. New checkouts have no recent check of their own, so they wait.
+**Allow one hour during a wallet outage.** A short outage should not stop work in progress. New checkouts have no recent check of their own, so they wait. This is a deliberate exception to openWallet's rule of checking revocation at use, limited to work that already passed a check.
 
 **Let listed agents keep working during changeover.** The list is fixed when `report` begins and covers missing items only. Without this exception, the checkout rule would block existing agents before a company chose to enforce it.
 
 **Set a target date, but let a person switch.** A date stops the exception from lasting unnoticed. An automatic switch could block working agents with nobody watching.
 
-**Allow many nodes per agent.** One wallet can declare several keys, one for each node. Provider logins are different: a renewal on one node can invalidate copies on others. An agent working on two nodes at once therefore needs two accounts, unless 006 approves independent sign-in on each device.
+**Allow many nodes per agent.** One wallet can declare several keys, one for each node. Provider logins are different: a renewal on one node can invalidate copies on others. An agent working on two nodes at once therefore needs two accounts, unless 006 approves concurrent use for that login type.
+
+**Count a computer and its benches as one node.** They run on the same machine and may share its login files. Treating each recreated bench as a new node would block normal work.
+
+**Let a renewal refresh the login check.** Feature 006 changes the login file at every renewal. Ending the check each time would block accounts that had just been proven to work.
 
 **Leave administrators out of pools and patterns.** A name pattern that matches ordinary accounts can also match accounts that manage provider membership.
 

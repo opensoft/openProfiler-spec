@@ -52,8 +52,12 @@ By default, account type, membership, seat, plan and provider role checks SHALL 
 - **WHEN** a provider accepted the login within the limit and confirmed its account and workspace
 - **THEN** no separate login test is needed
 
+#### Scenario: A renewal changes the login file
+- **WHEN** a completed 006 renewal was accepted by the provider and still matches the account and workspace
+- **THEN** it counts as a new login check
+
 #### Scenario: A login file changes
-- **WHEN** a node's login file changes after its last check
+- **WHEN** a node's login file changes for any other reason after its last check
 - **THEN** that check no longer counts and the login must be checked again
 
 ### Requirement: Accountable agent assignment
@@ -62,6 +66,10 @@ An agent assignment SHALL name the agent ID, an openWallet ID whose holder is th
 #### Scenario: Agent without a wallet
 - **WHEN** an operator tries to assign an account to an agent without a current wallet
 - **THEN** the service refuses the assignment
+
+#### Scenario: Workload is not linked to the agent
+- **WHEN** a workload requests a checkout as an agent it has no trusted link to
+- **THEN** the service refuses the checkout
 
 #### Scenario: Existing workload during changeover
 - **WHEN** the company is in the report step and an existing workload has no wallet
@@ -72,7 +80,7 @@ An agent assignment SHALL name the agent ID, an openWallet ID whose holder is th
 - **THEN** the service refuses the checkout
 
 #### Scenario: Revoked wallet during changeover
-- **WHEN** a listed agent has a wallet that is revoked or belongs to another agent
+- **WHEN** a listed agent has a wallet that is suspended, revoked or belongs to another agent
 - **THEN** the service refuses the checkout
 
 #### Scenario: Company enforces wallets
@@ -95,14 +103,14 @@ The service SHALL check an agent's wallet at every checkout and renewal, using a
 - **THEN** only listed agents may take agent checkouts, and the company cannot switch to the enforce step
 
 ### Requirement: Target date for enforcing wallets
-The service SHALL show a target date 30 days after the first accepted openWallet verifier release. Only an authorized person SHALL switch a company to the enforce step, after seeing which agents would be blocked.
+The service SHALL show a target date 30 days after the first accepted openWallet verifier release. Only a person the company has named as an enforcement administrator SHALL switch a company to the enforce step, after seeing which agents would be blocked.
 
 #### Scenario: Target date passes
 - **WHEN** the target date passes and nobody has made the switch
 - **THEN** the company stays in the report step and the switch is shown as overdue
 
 #### Scenario: A person makes the switch
-- **WHEN** an authorized person switches to the enforce step
+- **WHEN** an enforcement administrator switches to the enforce step
 - **THEN** the service records that person, the time and the agents that still had gaps
 
 ### Requirement: Wallet check outage
@@ -117,7 +125,7 @@ When a wallet check cannot be completed, the service SHALL refuse new agent chec
 - **THEN** the renewal succeeds and expires no later than 20 minutes from then
 
 #### Scenario: Wallet refused at renewal
-- **WHEN** the wallet check completes and reports a revoked wallet
+- **WHEN** the wallet check completes and reports a suspended or revoked wallet
 - **THEN** the service refuses the renewal, even within the hour
 
 ### Requirement: Scoped pools
@@ -128,7 +136,11 @@ A pool SHALL name its teams or the whole company and a responsible person. Shari
 - **THEN** the account is excluded and the operator is told why
 
 ### Requirement: One node per account
-The service SHALL allow only one node to hold an account at a time, across all its profiles, unless independent sign-in on each device is approved.
+The service SHALL allow only one node to hold an account at a time, across all its profiles, unless feature 006 has approved concurrent use for that provider and login type. A computer and its bench containers SHALL count as one node.
+
+#### Scenario: A host and its bench
+- **WHEN** a bench on the same computer uses an account its host has checked out
+- **THEN** they share the checkout
 
 #### Scenario: Two nodes use different profiles
 - **WHEN** two nodes request the same account through different profiles
@@ -139,7 +151,7 @@ The service SHALL allow only one node to hold an account at a time, across all i
 - **THEN** the service shows an unconfirmed release and requires a login check before the next checkout
 
 ### Requirement: Protected contact details
-Sign-in email and phone SHALL stay in the company's private account store. Only account managers SHALL read phone numbers, and every read SHALL be audited.
+Phone numbers SHALL stay in the company's private account store. Sign-in emails SHALL stay in that store, the private company catalog and setup requests. Only account managers SHALL read phone numbers, and every read SHALL be audited.
 
 #### Scenario: An assigned user reads the account
 - **WHEN** a user who does not manage the account reads its record

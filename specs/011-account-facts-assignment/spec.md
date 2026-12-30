@@ -2,7 +2,7 @@
 
 **Feature** `011-account-facts-assignment` · **Proposed** 2026-12-26 · Planned for [v0.8.0](../../releases/README.md)
 
-[Proposal](../../openspec/changes/add-account-facts-assignment/proposal.md) · [Design](../../openspec/changes/add-account-facts-assignment/design.md) · [Quality review](checklists/requirements.md)
+[Proposal](../../openspec/changes/add-account-facts-assignment/proposal.md) · [Design](../../openspec/changes/add-account-facts-assignment/design.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Quality review](checklists/requirements.md)
 
 An operator can see what is really true about each Codex or Claude company account: whether it belongs to a provider workspace or is an individual account, which seat or plan it has, whether a working login exists and who answers for it. People and agents can be assigned accounts or draw from a shared pool, and every use traces back to a named person.
 

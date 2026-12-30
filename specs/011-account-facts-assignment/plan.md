@@ -22,13 +22,15 @@ Show the real state of each account, with reasons, without changing who may use 
 
 openWallet's draft verifier is written in Python, and this service is in Rust. Run an accepted verifier release as a private process beside the service. Do not rewrite it in Rust.
 
-## Decisions needed
+## Decisions
 
-Work before the listed task can start without an answer.
+Agreed on 2026-12-29.
 
-1. **Should admission refuse work that has no checkout? (before T022)** Without this, a client that skips checkout still works, and the one-node rule holds only for clients that cooperate. *Recommended:* yes, as a setting for each company, off at first and turned on after every client is updated. It needs a small change to the [002 contract](../002-shared-account-status/contracts/account-status-v1.md), reviewed separately.
-2. **How long does a checkout last without renewal? (before T013)** *Recommended:* 15 minutes, renewed every 5, with a company setting from 5 to 60 minutes. A sleeping laptop then loses its checkout and must pass a login check before the next one.
-3. **How does a node prove which computer it is? (before T004)** *Recommended:* the publisher registers a public key for each node, and the node signs a one-time challenge. Reuse openBenches 1.7 device registration for workstations if its contract allows it. Benches ask the host to sign, so a recreated bench stays the same node.
+1. **Admission can refuse work that has no checkout.** This is a setting for each company. It is off at first and is turned on after every client is updated. Without it, a client that skips checkout still works, and the one-node rule holds only for clients that cooperate. It needs a small change to the [002 contract](../002-shared-account-status/contracts/account-status-v1.md), proposed and reviewed separately before T022.
+2. **A checkout lasts 15 minutes without renewal.** Clients renew every 5 minutes. A company may set the length from 5 to 60 minutes. A laptop that sleeps longer loses its checkout and must pass a login check before the next one.
+3. **Each node proves itself with its own registered key.** The publisher registers one public key for each computer, and the node signs a one-time challenge. Windows and its WSL systems on one computer share that key. A helper on the host holds the key and signs for its benches, which never receive it. A recreated bench therefore stays the same node.
+
+The third decision was to reuse openBenches 1.7 device registration if it fits. The [unreleased 1.7 code](https://github.com/opensoft/openBenches/blob/d7ebb69724c2d75ddf0f6b6150741743a9d8eba4/credential-broker/devices.py) does not fit as the proof. It registers a device separately for each user, so two users on one computer would look like two nodes. It also checks a stored secret token instead of a signature. Keep the two registrations separate. Setup may offer both in one step.
 
 ## Prerequisites
 
@@ -123,7 +125,7 @@ Slices 4 and 5 do not depend on slice 3.
 2. Publish the directory for one test company with invented data, then turn on facts.
 3. Turn on checkout for updated clients. Older clients keep working, and the account view says that use without a checkout may not be shown.
 4. Begin `report` and review the fixed list.
-5. If decision 1 is yes, require a checkout at admission once no older client remains.
+5. Require a checkout at admission once no older client remains.
 6. An enforcement administrator switches to `enforce` when openWallet is ready.
 
 **Rollback.** Turn the company setting off. Checkouts then stop being required, and the records stay. Migrations only add tables, so the previous service version still starts. Returning from `enforce` to `report` is not offered, because the fixed list has ended. Rehearse this before any company switches.
@@ -138,6 +140,7 @@ Live checks need separate approval. They use one approved QA account for each su
 
 ## Risks
 
+- Any program on a computer that can reach the signing helper can act as that node. The node key shows which computer is calling. It gives no access without the user's or agent's own sign-in and grant.
 - A provider may offer no way to test a login without refreshing it. Mark that login type `not_tested` and leave it not ready. Do not refresh it to get an answer.
 - Seat and role facts are entered by hand, so 30-day reviews are real work. Support a whole member list in one step.
 - v0.8.0 also contains new vault, provider and usage work. If it grows too large, move that work to a later release before splitting this feature.

@@ -11,11 +11,11 @@ Commands use these short forms:
 
 ## Foundation
 
-- [ ] T001 Record the answers from [Decisions needed](plan.md#decisions-needed) in the plan, each before the task it names. If decision 1 is yes, propose the 002 contract change separately — verify: each decision has an answer and a date
+- [x] T001 Record the [three decisions](plan.md#decisions) in the plan
 - [ ] T002 Write the v1 contract: fields, reason codes, visibility and error replies — files: `specs/011-account-facts-assignment/contracts/assignment-v1.md` — verify: every FR maps to a field, route or reason
 - [ ] T003 Add the rules package, its CI steps and invented fixtures with a check that detects a leaked phone number or token — files: `Cargo.toml`, `Cargo.lock`, `.github/workflows/ci.yml`, `crates/open-profiler-assignment/{Cargo.toml,src/lib.rs,tests/fixtures.rs}` — verify: RULES `fixtures`
 - [ ] T004 Add the publisher directory with people, teams, agent links, nodes and composition hashes. Refuse older versions, expired data, unknown members and two owners for one link. Prove that an existing publisher still works — files: `crates/open-profiler-account-status/{migrations/,src/store/directory.rs,src/http/directory_api.rs,tests/directory_http.rs}` — verify: SERVICE `directory_http`
-- [ ] T005 Add node proof with one-time challenges. Refuse replay, another node's key and a claimed agent ID with no link. Confirm that a host and its recreated bench are one node — files: `crates/open-profiler-account-status/{src/store/node.rs,src/http/node_api.rs,tests/node_http.rs}` — verify: SERVICE `node_http`
+- [ ] T005 Add node proof with one-time challenges. Refuse replay, another node's key and a claimed agent ID with no link. Confirm that Windows, its WSL systems, two users and a recreated bench on one computer are one node — files: `crates/open-profiler-account-status/{src/store/node.rs,src/http/node_api.rs,tests/node_http.rs}` — verify: SERVICE `node_http`
 
 ## Slice 1 — See the real state
 
@@ -33,7 +33,7 @@ Story 2 · FR-005, FR-006, FR-010–012, FR-017 · SC-002, SC-003, SC-007, SC-01
 
 - [ ] T011 Add assignments to a person or agent. Show differences between assignments and grants. Require a current human as the responsible person. Refuse agent assignments until slice 3 can check their wallets — files: `crates/open-profiler-account-status/{migrations/,src/store/assignment.rs,src/http/assignment_api.rs,tests/assignment_http.rs}` — verify: SERVICE `assignment_http`
 - [ ] T012 Write a failing race test: 100 rounds, two nodes, two profiles, one account, two service copies. Include a lost reply and a repeated operation ID — files: `crates/open-profiler-account-status/tests/checkout_race.rs` — verify: SERVICE `checkout_race` fails as expected
-- [ ] T013 Implement taking, sharing on one node, renewing, releasing and expiring a checkout, using the database clock — files: `crates/open-profiler-assignment/src/checkout.rs`, `crates/open-profiler-account-status/{migrations/,src/store/checkout.rs,src/http/checkout_api.rs}` — verify: SERVICE `checkout_race`
+- [ ] T013 Implement taking, sharing on one node, renewing, releasing and expiring a checkout, using the database clock. Default to 15 minutes, with a company setting from 5 to 60 — files: `crates/open-profiler-assignment/src/checkout.rs`, `crates/open-profiler-account-status/{migrations/,src/store/checkout.rs,src/http/checkout_api.rs}` — verify: SERVICE `checkout_race`
 - [ ] T014 Cover an unconfirmed release, two users on one node, a stale check during work, a pause during work and an ended assignment — files: `crates/open-profiler-account-status/tests/checkout_http.rs` — verify: SERVICE `checkout_http`
 - [ ] T015 Connect 006: a completed matching renewal counts as a login check, any other login change ends it, and approved concurrent use adds slots only within that approval. Requires 006 — files: `crates/open-profiler-account-status/{src/store/checkout.rs,tests/renewal_link_http.rs}` — verify: SERVICE `renewal_link_http`
 
@@ -50,7 +50,7 @@ Story 2 · FR-006, FR-007, FR-012, FR-014, FR-018–021 · SC-005, SC-008, SC-00
 
 ## Admission
 
-- [ ] T022 If decision 1 is yes, add the company setting that refuses admission without a current checkout, off by default. Confirm that replies are unchanged while it is off. Requires the approved 002 contract change — files: `crates/open-profiler-account-status/{src/http.rs,tests/http_status.rs}` — verify: SERVICE `http_status`
+- [ ] T022 Propose the 002 contract change for [decision 1](plan.md#decisions). Once it is approved, add the company setting that refuses admission without a current checkout, off by default. Confirm that replies are unchanged while it is off. — files: `crates/open-profiler-account-status/{src/http.rs,tests/http_status.rs}` — verify: SERVICE `http_status`
 
 ## Slice 4 — Pools
 
@@ -68,7 +68,7 @@ Story 4 · FR-009, FR-013 · SC-004 · After T004
 ## Clients
 
 - [ ] T026 Add account state, assignment, pool, checkout, wallet step and contact views. Give each reason in plain words and drop results when the company or session changes — files: `src-tauri/src/account_status/assignment.rs`, `src/AccountState.tsx`, `src/account-state.test.tsx`, `src/types.ts` — verify: `pnpm test`, `cargo test -p opensoft-open-profiler`
-- [ ] T027 Add login reports and checkout to the 007 client. Take the checkout first, ask for admission last, renew while running and report the stop. Requires 007 — files: `crates/open-profiler-client/{src/checkout.rs,tests/checkout.rs}` — verify: `cargo test -p opensoft-open-profiler-client --test checkout`
+- [ ] T027 Add login reports and checkout to the 007 client. Take the checkout first, ask for admission last, renew every 5 minutes while running and report the stop. Add the host signing helper, and confirm that a bench can ask for a signature but cannot read the key. Requires 007 — files: `crates/open-profiler-client/{src/checkout.rs,src/node_key.rs,tests/checkout.rs}` — verify: `cargo test -p opensoft-open-profiler-client --test checkout`
 
 ## Release qualification
 

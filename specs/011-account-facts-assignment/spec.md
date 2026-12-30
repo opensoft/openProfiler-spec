@@ -1,6 +1,6 @@
 # Account Facts, Assignment and Checkout
 
-**Feature** `011-account-facts-assignment` · **Proposed** 2026-12-26 · No release assigned
+**Feature** `011-account-facts-assignment` · **Proposed** 2026-12-26 · Planned for [v0.8.0](../../releases/README.md)
 
 [Proposal](../../openspec/changes/add-account-facts-assignment/proposal.md) · [Design](../../openspec/changes/add-account-facts-assignment/design.md) · [Quality review](checklists/requirements.md)
 

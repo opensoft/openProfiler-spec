@@ -29,7 +29,7 @@ A published installer does not establish a production deployment.
 | [v0.5.0](../specs/005-api-connection-management/spec.md) | Proposed | **AI connections.** Select a permitted API endpoint and model independently of subscription login. | Qualify OmniRoute and one direct AI API with real completions. Reject cross-environment requests, unauthorized models, disabled routes and paused accounts. |
 | [v0.6.0](../specs/006-credential-lifecycle/spec.md) | Proposed | **Credential lifecycle.** Keep approved credentials current and understand sign-out, conflicts and revocation. | Race two clients and CPC through rotation and failure. Verify one renewal authority, recovery, offboarding and live evidence for each supported mode. |
 | [v0.7.0](../specs/007-headless-openbenches-integration/spec.md) | Proposed integration candidate | **Headless client and SDK.** Use company profiles and connections from openBenches workstations and containers. | Run the 1.8 qualification below on a pinned candidate, including clean install, concurrent profiles, host and recreated-image checks, migration and rollback. |
-| v0.8.0 | Proposed | **Additional adapters and usage management.** Expand the supported vault and provider matrix. Show remaining quota, reset windows and account health. | Qualify each additional adapter separately. Reconcile readings with provider fixtures. Show source, age and unknown or stale values. Observations never overwrite the operator's decision. |
+| v0.8.0 | Proposed | **Account assignment, additional adapters and usage management.** Record account facts, assign accounts to people, agents or pools, and check out each login to one node at a time under [feature 011](../specs/011-account-facts-assignment/spec.md). Expand the supported vault and provider matrix. Show remaining quota, reset windows and account health. | Meet the feature 011 success criteria. Qualify each additional adapter separately. Reconcile readings with provider fixtures. Show source, age and unknown or stale values. Observations never overwrite the operator's decision. |
 | v0.9.0 | Proposed | **Release readiness, administration and selection.** Manage grants and audit history. Apply preferred-account and rotation policies with explicitly allowed OmniRoute fallback. | Trace onboarding through revocation with separate reader and manager identities. Verify tenant isolation and redacted history. Exercise low quota, stale readings and exhaustion. Recheck each candidate and demonstrate zero starts when none qualifies. Rehearse upgrades, recovery and rollback. |
 | v1.0.0 | Proposed | **General availability.** Operate supported desktop, service and runtime combinations with documented support limits. | Publish a compatibility matrix. Rehearse upgrades, rollback and restore on supported configurations, verify signed artifacts and integrations, close security review and record the release decision. |
 
@@ -62,5 +62,10 @@ v0.4.0 to v0.8.0. Selection and administration move from v0.5.0 and v0.6.0
 respectively to v0.9.0. Verify usage accuracy before enabling automated selection.
 Permission checks and audit start with the broker, before the administration dashboard.
 
-Scope after v0.7.0 needs its own bounded specifications. Future milestones
+Feature 011 is planned for v0.8.0 because its login checks and checkouts depend on the
+login renewal work in v0.6.0. The openBenches 1.8 qualification excludes it. New agent
+checkouts that need a wallet also wait for openWallet's first accepted verifier release.
+Automatic selection in v0.9.0 follows, because it needs to know which accounts are ready.
+
+Other scope after v0.7.0 needs its own bounded specifications. Future milestones
 authorize no migration, deployment or publication.
